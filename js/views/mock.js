@@ -67,7 +67,7 @@
     const answeredN = qs.filter(x => am.responses[x.id] !== undefined).length;
     main.innerHTML = `
       <div class="runbar sticky">
-        <a href="#/mock" class="btn ghost">← Pausar</a>
+        <a href="#/mock" class="btn ghost">${am.durationMs ? '← Salir (el tiempo sigue)' : '← Salir'}</a>
         <span class="timer ${am.durationMs ? '' : 'muted'}" id="timer">${am.durationMs ? '⏱ ' + fmt(remaining(am)) : 'Modo estudio · ' + fmt(Date.now() - am.startedAt)}</span>
         <span class="muted">${answeredN}/${qs.length}</span>
         <button class="btn primary" id="finish">Finalizar</button>
@@ -95,7 +95,7 @@
       response: am.responses[q.id],
       locked: am.mode === 'study' && checked,
       showResult: am.mode === 'study' && checked,
-      onChange: r => { am.responses[q.id] = r; App.save(); const c = App.$('.runbar .muted:not(.timer)'); if (c) c.textContent = `${qs.filter(x => am.responses[x.id] !== undefined).length}/${qs.length}`; },
+      onChange: r => { if (r === undefined) delete am.responses[q.id]; else am.responses[q.id] = r; App.save(); const c = App.$('.runbar .muted:not(.timer)'); if (c) c.textContent = `${qs.filter(x => am.responses[x.id] !== undefined).length}/${qs.length}`; },
       onSubmit: am.mode === 'study' ? r => {
         am.responses[q.id] = r;
         const ok = Engine.grade(q, r);
@@ -113,7 +113,7 @@
     App.$('#finish').onclick = () => {
       const un = qs.length - qs.filter(x => am.responses[x.id] !== undefined).length;
       const fl = Object.keys(am.flagged).length;
-      if (confirm(`¿Finalizar y calificar?\n\nSin responder: ${un}\nMarcadas para revisión: ${fl}`)) finish(main, false);
+      if (confirm(`¿Finalizar y calificar?\n\nSin responder: ${un}\nMarcadas para revisión: ${fl}`)) finish(main, !!am.durationMs && remaining(am) <= 0);
     };
 
     clearInterval(timer);

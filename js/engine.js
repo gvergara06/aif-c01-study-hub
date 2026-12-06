@@ -120,7 +120,7 @@
     if (rating === 'again') next = 0;
     else if (rating === 'hard') next = Math.max(1, box);
     else next = Math.min(SRS_INTERVALS.length - 1, (state ? box : 0) + 1);
-    return { box: next, due: now + SRS_INTERVALS[next] };
+    return { box: next, due: now + SRS_INTERVALS[next], last: rating };
   }
 
   function isIndexList(a, len) {

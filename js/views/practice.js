@@ -72,7 +72,8 @@
       response: s.responses[q.id],
       locked: s.feedback === 'instant' && isDone,
       showResult: s.feedback === 'instant' && isDone,
-      onChange: r => { s.responses[q.id] = r; if (s.feedback === 'block') { s.done[q.id] = false; } },
+      // instant mode only keeps checked answers (set in onSubmit); block mode keeps drafts
+      onChange: r => { if (s.feedback !== 'block') return; if (r === undefined) { delete s.responses[q.id]; delete s.done[q.id]; } else { s.responses[q.id] = r; s.done[q.id] = false; } },
       onSubmit: s.feedback === 'instant' ? r => {
         s.responses[q.id] = r;
         const ok = Engine.grade(q, r);
@@ -86,7 +87,7 @@
     App.$('#next').onclick = () => {
       if (s.idx < total - 1) { s.idx++; return run(main); }
       if (s.feedback === 'block') {
-        s.qids.forEach(id => { const qq = App.qById.get(id); const ok = Engine.grade(qq, s.responses[id]); s.done[id] = ok; App.recordAnswer(qq, ok); });
+        s.qids.forEach(id => { if (s.responses[id] === undefined) return; const qq = App.qById.get(id); const ok = Engine.grade(qq, s.responses[id]); s.done[id] = ok; App.recordAnswer(qq, ok); });
         App.save();
       }
       s.finished = true; run(main);

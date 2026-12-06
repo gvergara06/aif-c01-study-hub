@@ -55,6 +55,7 @@
         else msg.innerHTML = `<p class="banner">❌ ${esc(res.error)} Tu avance actual no se modificó.</p>`;
       };
       r.readAsText(file);
+      e.target.value = '';
     };
     App.$('#rst').onclick = () => {
       if (confirm('¿Borrar TODO el avance (respuestas, flashcards, simulacros)? Considera exportar antes.')) { App.store.reset(); App.toast('Avance reiniciado'); App.render(); }

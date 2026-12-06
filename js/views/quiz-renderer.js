@@ -81,7 +81,8 @@
     if (locked) return;
 
     const rerender = () => render(el, q, { ...opts, response: resp });
-    const changed = () => { if (opts.onChange) opts.onChange(clone(resp)); rerender(); };
+    // an emptied multi or an all-blank match counts as unanswered
+    const changed = () => { if (Array.isArray(resp) && (resp.length === 0 || resp.every(x => x === null))) resp = undefined; if (opts.onChange) opts.onChange(clone(resp)); rerender(); };
 
     App.$$('.opt', el).forEach(b => b.onclick = () => {
       const i = Number(b.dataset.i);

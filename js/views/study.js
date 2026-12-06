@@ -8,7 +8,12 @@
     const rank = x => (x.d === 0 ? 0 : x.d);
     return s.sort((a, b) => rank(a) - rank(b));
   };
-  const strip = html => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const parser = new DOMParser();
+  const stripCache = new Map();
+  const strip = html => {
+    if (!stripCache.has(html)) stripCache.set(html, (parser.parseFromString(html.replace(/</g, ' <'), 'text/html').body.textContent || '').replace(/\s+/g, ' '));
+    return stripCache.get(html);
+  };
 
   function index(main, params) {
     const secs = ordered();

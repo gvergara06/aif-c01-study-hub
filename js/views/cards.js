@@ -24,7 +24,7 @@
       const now = Date.now(); const st = App.state.cards;
       let c = all.filter(x => !f.d || x.d === Number(f.d));
       if (f.only === 'pending') c = c.filter(x => !st[x.id] || st[x.id].due <= now);
-      if (f.only === 'hard') c = c.filter(x => st[x.id] && st[x.id].box <= 1);
+      if (f.only === 'hard') c = c.filter(x => st[x.id] && (st[x.id].last === 'again' || st[x.id].last === 'hard' || (!st[x.id].last && st[x.id].box === 0)));
       // due ones first, then new
       return c.sort((a, b) => ((st[a.id] ? st[a.id].due : Infinity) - (st[b.id] ? st[b.id].due : Infinity))) ;
     };
@@ -93,6 +93,7 @@
     rebuild(); draw();
     if (keyHandler) document.removeEventListener('keydown', keyHandler);
     keyHandler = e => {
+      if (['SELECT', 'INPUT', 'BUTTON', 'A'].includes(e.target.tagName) && e.key === ' ') return;
       if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
       if (e.key === ' ') { e.preventDefault(); flipped = !flipped; draw(); }
       else if (flipped && e.key === '1') rate('again');

@@ -63,9 +63,9 @@ test('weakTags orders by lowest pct with min 2 answers', () => {
   assert.equal(w[0].pct, 0);
 });
 test('srsNext intervals', () => {
-  assert.deepEqual(E.srsNext(undefined, 'good', 0), { box: 1, due: 600000 });
+  assert.deepEqual(E.srsNext(undefined, 'good', 0), { box: 1, due: 600000, last: 'good' });
   assert.equal(E.srsNext({ box: 5, due: 0 }, 'good', 0).box, 5);
-  assert.deepEqual(E.srsNext({ box: 4, due: 0 }, 'again', 0), { box: 0, due: 0 });
+  assert.deepEqual(E.srsNext({ box: 4, due: 0 }, 'again', 0), { box: 0, due: 0, last: 'again' });
   assert.equal(E.srsNext({ box: 3, due: 0 }, 'hard', 0).box, 3);
 });
 test('validateQuestion', () => {

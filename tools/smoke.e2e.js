@@ -59,6 +59,11 @@ const BASE = process.argv[2];
   const r = await page.evaluate(() => App.store.importJSON('{bad'));
   ok(!r.ok && before === (await page.evaluate(() => Object.keys(App.state.answers).length)), 'bad import keeps state');
 
+  const evil = '<img src=x onerror="window.__xss=1">';
+  const r2 = await page.evaluate(e => App.store.importJSON(JSON.stringify({ version: 1, answers: {}, prefs: { planDay: e }, mocks: [{ id: 'a"><img>', pct: e, fixed: e, byDomain: {}, review: { qids: [], responses: {}, flagged: {} } }], activeMock: { qids: ['x'] } })), evil);
+  for (const h of ['#/', '#/mock', '#/progress']) { await page.evaluate(() => App.render()); await nav(h); }
+  ok(r2.ok && !(await page.evaluate(() => window.__xss)), 'hostile import is sanitized (no script execution)');
+  await page.evaluate(() => { App.store.reset(); });
   await nav('#/cards');
   if (await page.locator('#fc').count()) { await page.click('#fc'); await page.click('[data-r="good"]'); ok(await page.evaluate(() => Object.keys(App.state.cards).length === 1), 'flashcard rated & stored'); }
 

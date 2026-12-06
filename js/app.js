@@ -23,7 +23,15 @@
   App.domainShort = d => (d ? `D${d}` : 'X');
   App.pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
   App.fmtDate = ts => new Date(ts).toLocaleString('es', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-  App.save = () => App.store.save();
+  App.save = () => {
+    const was = App.store.persistent;
+    App.store.save();
+    if (was && !App.store.persistent) {
+      const b = App.$('#banner');
+      b.textContent = 'No se pudo guardar el avance en este navegador (almacenamiento lleno o bloqueado). Exporta tu avance desde "Avance".';
+      b.hidden = false;
+    }
+  };
 
   App.recordAnswer = (q, correct) => {
     const a = App.state.answers[q.id] || { n: 0, ok: 0 };
