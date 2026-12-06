@@ -1,0 +1,5 @@
+{
+  "name": "aif-c01-study-hub",
+  "private": true,
+  "scripts": { "test": "node --test tests/" }
+}
