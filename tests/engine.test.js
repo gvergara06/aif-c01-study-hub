@@ -82,3 +82,15 @@ test('shuffle returns permutation copy', () => {
   assert.deepEqual([...s].sort(), a);
   assert.notEqual(s, a);
 });
+test('buildMock random excludes order/match (exam guide v1.2 has only single/multi)', () => {
+  const b = bank({ 1: 30, 2: 30, 3: 30, 4: 30, 5: 30 });
+  b.slice(0, 40).forEach(q => { q.type = 'order'; });
+  const qs = E.buildMock(b);
+  assert.equal(qs.length, 65);
+  assert.ok(qs.every(q => q.type === 'single' || q.type === 'multi'));
+});
+test('buildMock fixed also excludes order/match', () => {
+  const b = bank({ 1: 5, 2: 5, 3: 5, 4: 5, 5: 5 });
+  b[0].mock = 2; b[1].mock = 2; b[1].type = 'match';
+  assert.deepEqual(E.buildMock(b, { fixed: 2 }).map(q => q.id), [b[0].id]);
+});

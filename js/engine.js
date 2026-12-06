@@ -17,6 +17,9 @@
   const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
   const SRS_INTERVALS = [0, 10 * MIN, HOUR, 8 * HOUR, DAY, 3 * DAY];
   const TYPES = ['single', 'multi', 'order', 'match'];
+  // Exam guide v1.2 (2026-10-29): the real exam only has multiple choice and multiple response.
+  const EXAM_TYPES = ['single', 'multi'];
+  const isExamType = q => EXAM_TYPES.includes(q.type);
 
   function shuffle(arr, rng = Math.random) {
     const a = arr.slice();
@@ -59,6 +62,7 @@
 
   function buildMock(questions, opts = {}) {
     const { size = 65, rng = Math.random, fixed = null } = opts;
+    questions = questions.filter(isExamType);
     if (fixed) return shuffle(questions.filter(q => q.mock === fixed), rng);
     const quotas = mockQuotas(size);
     const picked = [];
@@ -155,5 +159,5 @@
     return err;
   }
 
-  return { DOMAINS, WEIGHTS, DOMAIN_NAMES, SRS_INTERVALS, shuffle, grade, mockQuotas, buildMock, domainStats, weakTags, srsNext, validateQuestion };
+  return { DOMAINS, WEIGHTS, EXAM_TYPES, isExamType, DOMAIN_NAMES, SRS_INTERVALS, shuffle, grade, mockQuotas, buildMock, domainStats, weakTags, srsNext, validateQuestion };
 });

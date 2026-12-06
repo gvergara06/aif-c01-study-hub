@@ -14,6 +14,7 @@ for (const q of AIF.questions) {
   if (!Array.isArray(q.tags) || !q.tags.length) errors.push(`${q.id}: tags required`);
   if (!SECTION_IDS.includes(q.ref)) errors.push(`${q.id}: ref "${q.ref}" is not a known section id`);
   if (!['new', 'migrated'].includes(q.src)) errors.push(`${q.id}: src must be new|migrated`);
+  if (q.mock && !['single', 'multi'].includes(q.type)) errors.push(`${q.id}: fixed mocks may only contain single/multi (exam guide v1.2)`);
   if (q.type === 'multi' && !/select (two|three|four)/i.test(q.q)) errors.push(`${q.id}: multi stem should say (Select TWO.) etc.`);
 }
 const cseen = new Set();

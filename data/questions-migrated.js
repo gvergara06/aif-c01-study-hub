@@ -91,7 +91,7 @@ AIF.addQuestions([
     o:["Train the model","Collect data","Evaluate the model","Preprocess the data and engineer features","Deploy and monitor the model"],
     a:[1,3,0,2,4],
     e:"Orden correcto: <b>recolección de datos → preprocesamiento / feature engineering → entrenamiento → evaluación → despliegue y monitoreo</b>.<ul><li>No se puede preprocesar lo que aún no se ha recolectado.</li><li>Se entrena con datos ya limpios y con features preparadas.</li><li>Se evalúa antes de desplegar para verificar que el modelo cumple las métricas de negocio y técnicas.</li><li>Tras desplegar se monitorea (ej. drift con SageMaker Model Monitor) y el ciclo puede volver a empezar.</li></ul>",
-    tags:["ml-lifecycle"], ref:"d1-ml-lifecycle", mock:1, src:"migrated" },
+    tags:["ml-lifecycle"], ref:"d1-ml-lifecycle", mock:null, src:"migrated" },
 
   { id:"mg-012", d:1, task:"1.3", type:"single",
     q:"A data scientist sets the learning rate and the number of epochs before starting a training job. What are these values called?",
@@ -106,7 +106,7 @@ AIF.addQuestions([
     m:["JSON or XML files","Images, audio, and free-form text","A relational table with rows and columns"],
     a:[2,1,0],
     e:"<ul><li><b>Estructurados</b>: tablas con filas y columnas (bases relacionales, CSV).</li><li><b>No estructurados</b>: texto libre, imágenes, audio, video; no siguen un esquema fijo.</li><li><b>Semi-estructurados</b>: JSON, XML, logs; tienen etiquetas o claves pero no un esquema tabular rígido.</li></ul>",
-    tags:["data-types"], ref:"d1-ai-ml-basics", mock:1, src:"migrated" },
+    tags:["data-types"], ref:"d1-ai-ml-basics", mock:null, src:"migrated" },
 
   { id:"mg-014", d:1, task:"1.3", type:"single",
     q:"A bank is building a fraud detection model. Missing a fraudulent transaction (a false negative) is far more costly than flagging a legitimate transaction for review. Which metric should the bank prioritize?",
@@ -266,7 +266,7 @@ AIF.addQuestions([
        "Predicts the next token in a sequence of text"],
     a:[1,2,0],
     e:"<ul><li><b>GAN</b>: generador y discriminador compiten; el generador crea datos falsos y el discriminador intenta distinguirlos de los reales.</li><li><b>VAE</b>: encoder hacia un espacio latente + decoder que reconstruye datos similares al original.</li><li><b>Diffusion</b>: añade ruido y aprende a quitarlo de forma controlada (generación de imágenes).</li></ul>\"Predecir el siguiente token\" sobra: describe a un LLM / Transformer autoregresivo.",
-    tags:["gan-vae","diffusion","genai-models"], ref:"d2-genai-concepts", mock:1, src:"migrated" },
+    tags:["gan-vae","diffusion","genai-models"], ref:"d2-genai-concepts", mock:null, src:"migrated" },
 
   { id:"mg-033", d:2, task:"2.1", type:"single",
     q:"Which statement BEST describes a foundation model (FM)?",
@@ -315,7 +315,7 @@ AIF.addQuestions([
        "Retrieval Augmented Generation (RAG)"],
     a:[2,3,0,1],
     e:"Orden: <b>prompt engineering → RAG → fine-tuning → continued pre-training</b> (domain adaptation).<ul><li><b>Prompt engineering</b>: solo cambia la instrucción; sin cómputo adicional ni cambios en el modelo. Es la opción más económica.</li><li><b>RAG</b>: no cambia el FM, pero agrega infraestructura (embeddings, base vectorial, recuperación).</li><li><b>Fine-tuning</b>: requiere datos etiquetados, cómputo de entrenamiento y servir un modelo personalizado.</li><li><b>Continued pre-training</b>: el más intensivo en cómputo; usa grandes volúmenes de datos del dominio.</li></ul>",
-    tags:["customization","prompt-engineering"], ref:"d3-customization", mock:1, src:"migrated" },
+    tags:["customization","prompt-engineering"], ref:"d3-customization", mock:null, src:"migrated" },
 
   { id:"mg-039", d:3, task:"3.1", type:"single",
     q:"An enterprise deploys Amazon Q Business so employees can ask questions about internal documents stored in Amazon S3 and Microsoft SharePoint. Which generative AI techniques does Amazon Q Business primarily combine to answer these questions?",
@@ -349,7 +349,7 @@ AIF.addQuestions([
        "Split the documents into chunks"],
     a:[1,3,2,0],
     e:"Orden: <b>conectar la fuente de datos → dividir en chunks → generar embeddings → almacenar en la base vectorial</b>.<ul><li>Primero se define el origen (S3, SharePoint, Confluence, web, etc.).</li><li>Los documentos se dividen en fragmentos (chunking) para que quepan en el contexto y la recuperación sea precisa.</li><li>Cada chunk se convierte en vector con un modelo de embeddings (ej. Titan Text Embeddings).</li><li>Los vectores se guardan en el vector store (OpenSearch Serverless, Aurora, S3 Vectors...).</li></ul>Knowledge Bases gestiona todo este flujo de forma automática.",
-    tags:["bedrock-kb","rag","chunking"], ref:"d3-rag", mock:1, src:"migrated" },
+    tags:["bedrock-kb","rag","chunking"], ref:"d3-rag", mock:null, src:"migrated" },
 
   { id:"mg-043", d:3, task:"3.1", type:"order",
     q:"Arrange the steps that occur when a user asks a question to a RAG-based application in the correct order.",
@@ -359,7 +359,7 @@ AIF.addQuestions([
        "Relevant chunks are retrieved from the vector database and added to the prompt"],
     a:[2,0,3,1],
     e:"Orden: <b>consulta del usuario → embedding de la consulta → recuperación de chunks similares y aumento del prompt → generación de la respuesta</b>.<ul><li>La consulta se vectoriza con el mismo modelo de embeddings usado en la ingesta.</li><li>La base vectorial devuelve los fragmentos más similares, que se añaden al prompt (augmentation).</li><li>El FM genera la respuesta anclada en ese contexto.</li></ul>",
-    tags:["rag"], ref:"d3-rag", mock:1, src:"migrated" },
+    tags:["rag"], ref:"d3-rag", mock:null, src:"migrated" },
 
   { id:"mg-044", d:3, task:"3.3", type:"multi",
     q:"A company is deciding between RAG and fine-tuning for an internal knowledge assistant. What are advantages of RAG compared with fine-tuning? (Select TWO.)",
@@ -388,7 +388,7 @@ AIF.addQuestions([
        "Generate images from text descriptions"],
     a:[1,2,0],
     e:"<ul><li><b>Prompt engineering</b>: ajustar la instrucción (formato, rol, ejemplos) sin datos adicionales ni entrenamiento.</li><li><b>RAG</b>: responder con conocimiento externo y actualizado.</li><li><b>Fine-tuning</b>: especializar comportamiento y tono con datos etiquetados.</li></ul>\"Generar imágenes a partir de texto\" sobra: depende del tipo de modelo (diffusion), no de una técnica de personalización.",
-    tags:["customization","prompt-engineering","rag"], ref:"d3-customization", mock:1, src:"migrated" },
+    tags:["customization","prompt-engineering","rag"], ref:"d3-customization", mock:null, src:"migrated" },
 
   { id:"mg-047", d:3, task:"3.2", type:"single",
     q:"A prompt engineer includes three example customer emails with their correct category labels in the prompt before asking the model to categorize a new email. Which prompting technique is this?",

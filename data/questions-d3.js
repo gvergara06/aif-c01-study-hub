@@ -20,7 +20,7 @@ AIF.addQuestions([
     o:["The size of the model's context window","The default temperature value","Whether the model supports image generation","The number of model providers in Amazon Bedrock"],
     a:0,
     e:"La <b>ventana de contexto</b> (context window) es el número máximo de tokens que el modelo puede considerar en una interacción. Para procesar un documento completo en una sola solicitud, el documento + la pregunta + la respuesta deben caber en ella; es el primer factor a revisar.<ul><li><b>Temperature</b>: controla la creatividad; no determina cuánto texto cabe.</li><li><b>Generación de imágenes</b>: irrelevante para contratos en texto.</li><li><b>Número de proveedores</b>: no es un atributo del modelo ni resuelve el límite de tokens.</li></ul>",
-    tags:["model-selection","context-window"], ref:"d3-model-selection", mock:null, src:"new" },
+    tags:["model-selection","context-window"], ref:"d3-model-selection", mock:3, src:"new" },
 
   { id:"d3-004", d:3, task:"3.1", type:"multi",
     q:"A team notices high response latency in a chatbot built on Amazon Bedrock. Which TWO factors directly increase the latency of a model response? (Select TWO.)",
@@ -41,7 +41,7 @@ AIF.addQuestions([
     o:["Lower the temperature to make the output more deterministic","Add a stop sequence at the end of each sentence","Increase Top P to widen the set of candidate tokens","Increase the maximum tokens (response length) parameter"],
     a:3,
     e:"Si la respuesta se corta a mitad de frase, el modelo alcanzó el límite de <b>maximum tokens / response length</b>. Aumentarlo permite respuestas completas (con más costo y latencia de salida).<ul><li><b>Temperature</b>: cambia la aleatoriedad, no la longitud permitida.</li><li><b>Stop sequence</b>: haría que el modelo se detenga antes, empeorando el problema.</li><li><b>Top P</b>: amplía las palabras candidatas, no el largo de la respuesta.</li></ul>",
-    tags:["inference-parameters"], ref:"d3-model-selection", mock:null, src:"new" },
+    tags:["inference-parameters"], ref:"d3-model-selection", mock:3, src:"new" },
 
   { id:"d3-007", d:3, task:"3.1", type:"match",
     q:"Match each inference parameter to its effect on the model's response.",
@@ -49,14 +49,14 @@ AIF.addQuestions([
     m:["Strings that make the model stop generating as soon as they appear","Controls randomness: low values give more deterministic, focused output","Sets how many documents are retrieved from a knowledge base","Limits sampling to a fixed number of the most likely next tokens","Caps how many tokens the model can generate in the response","Samples only from the smallest set of most likely tokens whose cumulative probability reaches a threshold"],
     a:[1,5,3,4,0],
     e:"<ul><li><b>Temperature</b>: aleatoriedad/creatividad (bajo = conservador, alto = diverso).</li><li><b>Top P</b> (nucleus sampling): se queda con los tokens más probables hasta acumular la probabilidad P.</li><li><b>Top K</b>: se queda con los K tokens más probables.</li><li><b>Max tokens</b>: tope de longitud de la respuesta.</li><li><b>Stop sequences</b>: cadenas que detienen la generación.</li></ul>La opción sobre 'documentos recuperados' es un parámetro de recuperación (RAG, número de resultados), no un parámetro de inferencia del FM.",
-    tags:["inference-parameters"], ref:"d3-model-selection", mock:3, src:"new" },
+    tags:["inference-parameters"], ref:"d3-model-selection", mock:null, src:"new" },
 
   { id:"d3-008", d:3, task:"3.1", type:"single",
     q:"A developer sets Top P to 0.25 for a text generation model. What is the effect of this setting?",
     o:["The model samples only from the 25% least likely tokens, which makes the output more creative and diverse","The model samples only from the most likely tokens whose cumulative probability reaches 25%, giving more focused output","The model stops generating after it has produced 25% of the maximum number of output tokens","The model retrieves only the top 25% most relevant chunks from the vector store before generating"],
     a:1,
     e:"<b>Top P</b> (nucleus sampling) toma los tokens más probables hasta sumar la probabilidad indicada. Con 0.25 el conjunto de candidatos es pequeño: respuesta <b>más coherente y menos diversa</b>. Un Top P alto (0.99) considera muchas más palabras y da salidas más creativas.<ul><li>No usa los tokens <b>menos</b> probables.</li><li>No controla la <b>longitud</b> (eso es max tokens).</li><li>No tiene relación con la <b>recuperación</b> de RAG.</li></ul>",
-    tags:["inference-parameters"], ref:"d3-model-selection", mock:null, src:"new" },
+    tags:["inference-parameters"], ref:"d3-model-selection", mock:2, src:"new" },
 
   { id:"d3-009", d:3, task:"3.1", type:"single",
     q:"An HR department wants an internal chatbot that answers employee questions using HR policy documents stored in Amazon S3. The policies are updated every week, and answers must include references to the source documents. Which solution meets these requirements with the LEAST operational overhead?",
@@ -70,14 +70,14 @@ AIF.addQuestions([
     o:["Augment the prompt with the retrieved chunks and send it to the FM to generate the answer","Split the source documents into chunks","Convert the user's question into an embedding and run a similarity search to retrieve relevant chunks","Store the vectors and their text chunks in a vector database","Generate vector embeddings for each chunk with an embeddings model"],
     a:[1,4,3,2,0],
     e:"<b>Ingesta</b>: 1) dividir documentos en <b>chunks</b> → 2) crear <b>embeddings</b> (por ejemplo, Amazon Titan Text Embeddings) → 3) guardarlos en el <b>vector store</b>.<br><b>Consulta</b>: 4) convertir la pregunta en embedding y hacer <b>búsqueda por similitud</b> → 5) <b>aumentar el prompt</b> con los chunks recuperados y generar la respuesta con el FM.<br>Bedrock Knowledge Bases automatiza todo este flujo.",
-    tags:["rag","embeddings"], ref:"d3-rag", mock:3, src:"new" },
+    tags:["rag","embeddings"], ref:"d3-rag", mock:null, src:"new" },
 
   { id:"d3-011", d:3, task:"3.1", type:"single",
     q:"A company runs its product catalog in Amazon Aurora PostgreSQL. The team wants to add semantic search over product descriptions and keep the embeddings in the same database so it can combine vector similarity with SQL filters. Which solution meets these requirements with the LEAST operational overhead?",
     o:["Use the pgvector extension in Aurora PostgreSQL to store and query the embeddings","Export the catalog to Amazon Neptune Analytics and model it as a graph","Store the embeddings as objects in Amazon S3 Glacier Flexible Retrieval","Use Amazon Comprehend to store the embeddings and run similarity queries"],
     a:0,
     e:"<b>Aurora PostgreSQL</b> (y RDS for PostgreSQL) admite la extensión <b>pgvector</b>, que guarda vectores en columnas y permite búsqueda por similitud combinada con SQL, en la misma base que ya usan. Además, Aurora PostgreSQL es un vector store compatible con Bedrock Knowledge Bases.<ul><li><b>Neptune Analytics</b>: útil para relaciones en grafos (GraphRAG); migrar el catálogo añade trabajo innecesario.</li><li><b>S3 Glacier</b>: archivado de baja frecuencia, sin búsqueda vectorial.</li><li><b>Amazon Comprehend</b>: servicio de NLP (entidades, sentimiento); no es una base de datos vectorial.</li></ul>",
-    tags:["vector-db","rag"], ref:"d3-rag", mock:null, src:"new" },
+    tags:["vector-db","rag"], ref:"d3-rag", mock:1, src:"new" },
 
   { id:"d3-012", d:3, task:"3.1", type:"single",
     q:"A pharmaceutical company wants its RAG application to answer questions that depend on relationships between entities, such as which drugs interact with proteins linked to a specific disease. The team wants Amazon Bedrock Knowledge Bases to combine vector search with graph relationships (GraphRAG). Which vector store should the team choose?",
@@ -98,7 +98,7 @@ AIF.addQuestions([
     o:["Amazon OpenSearch Service","Amazon Kinesis Data Streams","Amazon RDS for PostgreSQL with pgvector","AWS Glue Data Catalog","Amazon DocumentDB","Amazon Comprehend"],
     a:[0,2,4],
     e:"Servicios de AWS con búsqueda vectorial: <b>OpenSearch Service</b> (Serverless y clusters gestionados, k-NN), <b>Aurora/RDS for PostgreSQL</b> (pgvector), <b>DocumentDB</b> (vector search en JSON compatible con MongoDB), <b>Neptune Analytics</b>, <b>MemoryDB</b> y <b>S3 Vectors</b>.<ul><li><b>Kinesis Data Streams</b>: ingesta de datos en streaming, no almacena ni consulta vectores.</li><li><b>Glue Data Catalog</b>: catálogo de metadatos de tablas.</li><li><b>Comprehend</b>: NLP gestionado, no una base de datos.</li></ul>",
-    tags:["vector-db","rag"], ref:"d3-rag", mock:null, src:"new" },
+    tags:["vector-db","rag"], ref:"d3-rag", mock:1, src:"new" },
 
   { id:"d3-015", d:3, task:"3.1", type:"single",
     q:"A gaming company needs real-time recommendations based on vector similarity with single-digit millisecond query latency. The team already uses a Redis OSS-compatible API and needs durable storage. Which service BEST fits this requirement?",
@@ -112,7 +112,7 @@ AIF.addQuestions([
     o:["Fine-tuning with labeled data","Pre-training a new model from scratch","Prompt engineering","Continued pre-training with large volumes of unlabeled domain data","Retrieval Augmented Generation (RAG)"],
     a:[2,4,0,3,1],
     e:"Escalera de personalización: <b>Prompt engineering</b> (sin entrenamiento) → <b>RAG</b> (datos externos, sin cambiar pesos; costo de embeddings y vector store) → <b>fine-tuning</b> (cambia pesos con datos etiquetados; cómputo de entrenamiento + hosting del modelo) → <b>continued pre-training</b> (grandes volúmenes sin etiquetar, cómputo intensivo) → <b>pre-training desde cero</b> (lo más caro: datos masivos, meses de GPU).<br>Regla del examen: empieza por lo más barato y sube solo si hace falta.",
-    tags:["customization","cost-tradeoffs"], ref:"d3-customization", mock:2, src:"new" },
+    tags:["customization","cost-tradeoffs"], ref:"d3-customization", mock:null, src:"new" },
 
   { id:"d3-017", d:3, task:"3.1", type:"single",
     q:"A company uses a large FM in Amazon Bedrock for a customer-support use case. Accuracy is excellent, but latency and cost are too high. The company has thousands of representative prompts but no labeled responses, and it wants a smaller model with accuracy close to the large model. Which approach meets these requirements?",
@@ -205,7 +205,7 @@ AIF.addQuestions([
     o:["Continued pre-training with a corpus of historical tickets","Zero-shot prompting with a shorter, simpler prompt","Increasing the temperature to let the model explore labels","Few-shot prompting with example tickets and their correct labels"],
     a:3,
     e:"El <b>few-shot prompting</b> incluye algunos ejemplos entrada→salida en el prompt; el modelo imita el formato y las etiquetas. Es rápido y no requiere entrenamiento (in-context learning).<ul><li><b>Continued pre-training</b>: entrenamiento costoso con datos sin etiquetar; no es 'rápido'.</li><li><b>Zero-shot más corto</b>: elimina guía; el problema empeora.</li><li><b>Temperature alta</b>: más variación, justo lo contrario.</li></ul>",
-    tags:["prompt-engineering","few-shot"], ref:"d3-prompting", mock:null, src:"new" },
+    tags:["prompt-engineering","few-shot"], ref:"d3-prompting", mock:3, src:"new" },
 
   { id:"d3-030", d:3, task:"3.2", type:"single",
     q:"An FM gives wrong answers to multi-step word problems about invoice calculations. Which prompting technique is MOST likely to improve accuracy?",
@@ -220,7 +220,7 @@ AIF.addQuestions([
     m:["Provides several input-output examples in the prompt","Asks the model to break the problem into intermediate reasoning steps","Reusable prompt with placeholders (variables) that are filled at runtime","Gives the task with no examples, relying on the model's general knowledge","Includes exactly one example of the task in the prompt","Updates the model weights with labeled examples"],
     a:[3,4,0,1,2],
     e:"<ul><li><b>Zero-shot</b>: sin ejemplos; funciona mejor con modelos grandes y capaces.</li><li><b>One-shot/single-shot</b>: un solo ejemplo.</li><li><b>Few-shot</b>: varios ejemplos.</li><li><b>Chain-of-thought</b>: razonamiento paso a paso.</li><li><b>Prompt template</b>: plantilla con variables ({{text}}) que estandariza prompts; se usa en Bedrock Agents y Prompt Management.</li></ul>'Actualizar los pesos con ejemplos etiquetados' es <b>fine-tuning</b>, no prompt engineering.",
-    tags:["prompt-engineering","few-shot"], ref:"d3-prompting", mock:3, src:"new" },
+    tags:["prompt-engineering","few-shot"], ref:"d3-prompting", mock:null, src:"new" },
 
   { id:"d3-032", d:3, task:"3.2", type:"multi",
     q:"Which TWO practices are recommended prompt engineering best practices? (Select TWO.)",
@@ -292,7 +292,7 @@ AIF.addQuestions([
     o:["Curate the data: remove duplicates, errors, and low-quality examples","Maximize dataset size even if most examples are noisy or mislabeled","Ensure the data is representative of the users, languages, and cases the model will see in production","Include the evaluation test set in the training data to boost scores","Use internal data without checking licensing, consent, or PII"],
     a:[0,2],
     e:"Preparación de datos: <b>curación</b> (calidad > cantidad), <b>representatividad</b>, etiquetado correcto, tamaño suficiente y <b>gobernanza</b> (permisos, consentimiento, eliminar PII).<ul><li><b>Volumen con ruido</b>: datos mal etiquetados degradan el modelo.</li><li><b>Incluir el test set</b>: provoca fuga de datos (data leakage) y métricas engañosas.</li><li><b>Ignorar licencias/PII</b>: riesgo legal y de exposición; viola la gobernanza.</li></ul>",
-    tags:["data-prep","fine-tuning"], ref:"d3-customization", mock:null, src:"new" },
+    tags:["data-prep","fine-tuning"], ref:"d3-customization", mock:3, src:"new" },
 
   { id:"d3-042", d:3, task:"3.3", type:"single",
     q:"A company wants its chatbot responses to better match what human reviewers consider helpful and polite. Reviewers compare pairs of model answers and choose the better one, and this feedback is used to train a reward model that optimizes the chatbot. Which technique is this?",
@@ -306,7 +306,7 @@ AIF.addQuestions([
     o:["Unsupervised clustering","Transfer learning","Data poisoning","Prompt caching"],
     a:1,
     e:"<b>Transfer learning</b>: reutilizar el conocimiento de un modelo preentrenado y adaptarlo a una tarea relacionada con pocos datos. El fine-tuning de un FM es una forma de transfer learning.<ul><li><b>Clustering</b>: agrupa datos sin etiquetas; no adapta un modelo preentrenado.</li><li><b>Poisoning</b>: ataque a los datos de entrenamiento.</li><li><b>Prompt caching</b>: optimización de inferencia, no de entrenamiento.</li></ul>",
-    tags:["transfer-learning","fine-tuning"], ref:"d3-customization", mock:null, src:"new" },
+    tags:["transfer-learning","fine-tuning"], ref:"d3-customization", mock:2, src:"new" },
 
   { id:"d3-044", d:3, task:"3.3", type:"match",
     q:"Match each FM training or customization stage to the type of data it primarily uses.",
@@ -314,14 +314,14 @@ AIF.addQuestions([
     m:["Labeled prompt-response pairs for specific tasks","Human rankings or preferences between model responses","Massive, general-purpose unlabeled data (self-supervised learning)","Large volumes of unlabeled domain-specific data","Prompts whose responses are generated by a larger teacher model","Documents retrieved at query time from a vector store"],
     a:[2,3,0,1,4],
     e:"<ul><li><b>Pre-training</b>: datos masivos sin etiquetar, auto-supervisado.</li><li><b>Continued pre-training</b>: sin etiquetar, pero del dominio.</li><li><b>Instruction fine-tuning</b>: pares etiquetados prompt-respuesta.</li><li><b>RLHF</b>: preferencias o rankings humanos.</li><li><b>Distillation</b>: prompts + respuestas sintéticas del teacher.</li></ul>Los documentos recuperados en tiempo de consulta son <b>RAG</b>, que no entrena el modelo.",
-    tags:["fine-tuning","continued-pretraining","distillation"], ref:"d3-customization", mock:3, src:"new" },
+    tags:["fine-tuning","continued-pretraining","distillation"], ref:"d3-customization", mock:null, src:"new" },
 
   { id:"d3-045", d:3, task:"3.3", type:"multi",
     q:"Which TWO statements about fine-tuning a model in Amazon Bedrock are correct? (Select TWO.)",
     o:["The training (and optional validation) data must be stored in Amazon S3 in the required format, such as JSONL","Fine-tuning changes the weights of a private copy of the base model","Your training data is used to improve the base model for all Amazon Bedrock customers","Every foundation model in Amazon Bedrock supports fine-tuning","Fine-tuning incurs no charges beyond normal inference"],
     a:[0,1],
     e:"En Bedrock, el fine-tuning crea una <b>copia privada</b> del modelo base y <b>cambia sus pesos</b>; los datos deben estar en <b>S3</b> con el formato requerido (JSONL prompt/completion o formato de mensajes).<ul><li>Bedrock <b>no usa tus datos</b> para entrenar los modelos base.</li><li><b>No todos</b> los modelos admiten fine-tuning (es un criterio de selección).</li><li>Se cobra el <b>entrenamiento</b> (tokens × épocas), el <b>almacenamiento</b> mensual del modelo y la inferencia del modelo personalizado.</li></ul>",
-    tags:["fine-tuning","bedrock-customization"], ref:"d3-customization", mock:null, src:"new" },
+    tags:["fine-tuning","bedrock-customization"], ref:"d3-customization", mock:1, src:"new" },
 
   { id:"d3-046", d:3, task:"3.3", type:"single",
     q:"After fine-tuning, a loan-assistant model performs well for customers in urban areas but poorly for rural customers. Analysis shows that the training data contained very few rural examples. Which data preparation issue caused this?",
@@ -335,14 +335,14 @@ AIF.addQuestions([
     o:["Set up inference for the custom model (Provisioned Throughput or an on-demand deployment) and evaluate it with test prompts","Collect, curate, and label prompt-completion examples","Integrate the approved custom model into the production application and monitor it","Upload the training dataset in JSONL format to Amazon S3","Create a fine-tuning job that selects the base model and hyperparameters"],
     a:[1,3,4,0,2],
     e:"1) <b>Preparar datos</b> (curar, etiquetar) → 2) <b>subirlos a S3</b> en JSONL → 3) <b>crear el job</b> de fine-tuning (modelo base, hiperparámetros como épocas; el job reporta métricas de entrenamiento y validación) → 4) configurar <b>inferencia</b> para el modelo personalizado (Provisioned Throughput o custom model deployment on-demand si el modelo lo admite) y <b>evaluarlo</b> con prompts de prueba o Amazon Bedrock Evaluations → 5) <b>integrarlo en producción</b> y monitorearlo.<br>Nota: para invocar (y por tanto evaluar) el modelo personalizado primero debes configurar su inferencia.",
-    tags:["fine-tuning","bedrock-customization"], ref:"d3-customization", mock:2, src:"new" },
+    tags:["fine-tuning","bedrock-customization"], ref:"d3-customization", mock:null, src:"new" },
 
   { id:"d3-048", d:3, task:"3.3", type:"single",
     q:"A company wants to improve an Amazon Bedrock model for a code-review assistant. It does not have labeled input-output pairs, but it can write an AWS Lambda function that scores each generated response. Which customization method fits this situation?",
     o:["Supervised fine-tuning","Continued pre-training","Reinforcement fine-tuning with a reward function","Prompt caching"],
     a:2,
     e:"<b>Reinforcement fine-tuning</b> (Bedrock) mejora el modelo con aprendizaje basado en retroalimentación: das <b>prompts</b> y una <b>función de recompensa</b> (Lambda para tareas objetivas o un modelo juez para subjetivas) que puntúa las respuestas; el modelo aprende a maximizar el puntaje.<ul><li><b>Supervised fine-tuning</b>: requiere pares etiquetados, que no existen.</li><li><b>Continued pre-training</b>: corpus sin etiquetar; no usa puntajes.</li><li><b>Prompt caching</b>: optimiza costo/latencia, no mejora la calidad.</li></ul>",
-    tags:["fine-tuning","reinforcement-fine-tuning"], ref:"d3-customization", mock:null, src:"new" },
+    tags:["fine-tuning","reinforcement-fine-tuning"], ref:"d3-customization", mock:1, src:"new" },
 
   { id:"d3-049", d:3, task:"3.3", type:"single",
     q:"A company needs a team of human annotators to label thousands of examples and rank model responses to build fine-tuning and RLHF datasets. Which AWS service provides managed human labeling workflows?",
@@ -371,7 +371,7 @@ AIF.addQuestions([
     o:["BLEU","ROUGE-N","Word count ratio","BERTScore"],
     a:3,
     e:"<b>BERTScore</b> compara <b>embeddings contextuales</b> (modelos BERT) de ambos textos mediante similitud coseno: capta significado aunque cambien las palabras (sinónimos, paráfrasis). Bedrock lo usa, por ejemplo, para la precisión en resúmenes.<ul><li><b>BLEU</b> y <b>ROUGE-N</b>: coincidencia literal de n-gramas; penalizan las paráfrasis.</li><li><b>Proporción de palabras</b>: no mide significado.</li></ul>",
-    tags:["evaluation","metrics"], ref:"d3-evaluation", mock:null, src:"new" },
+    tags:["evaluation","metrics"], ref:"d3-evaluation", mock:2, src:"new" },
 
   { id:"d3-053", d:3, task:"3.4", type:"match",
     q:"Match each evaluation metric or method to its description.",
@@ -379,7 +379,7 @@ AIF.addQuestions([
     m:["Semantic similarity based on contextual embeddings and cosine similarity","How well a language model predicts the next token; lower is better","A second FM scores responses against criteria and explains each score","Recall-oriented n-gram overlap, commonly used for summarization","Precision-oriented n-gram overlap with a brevity penalty, commonly used for translation","Percentage of users who return to the application"],
     a:[3,4,0,1,2],
     e:"<ul><li><b>ROUGE</b>: recall de n-gramas → resúmenes.</li><li><b>BLEU</b>: precisión de n-gramas + penalización por brevedad → traducción.</li><li><b>BERTScore</b>: similitud semántica con embeddings.</li><li><b>Perplexity</b>: menor = mejor predicción del siguiente token.</li><li><b>LLM-as-a-judge</b>: un modelo evaluador puntúa y explica.</li></ul>El porcentaje de usuarios que regresan es una métrica de <b>negocio/engagement</b>, no una métrica de NLP.",
-    tags:["evaluation","metrics"], ref:"d3-evaluation", mock:2, src:"new" },
+    tags:["evaluation","metrics"], ref:"d3-evaluation", mock:null, src:"new" },
 
   { id:"d3-054", d:3, task:"3.4", type:"single",
     q:"A luxury brand wants to evaluate whether model-generated product descriptions match its brand voice and style. This is subjective and requires expert judgment. Which Amazon Bedrock evaluation approach is MOST appropriate?",

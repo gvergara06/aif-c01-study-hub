@@ -27,7 +27,7 @@ AIF.addQuestions([
     o:["The self-attention mechanism","Recurrent connections that read one word at a time","Convolutional filters that scan pixels","A generator and a discriminator trained against each other"],
     a:0,
     e:"Los <b>transformers</b> usan <b>self-attention</b>: asignan importancia relativa a cada palabra respecto de las demás y procesan la secuencia completa en paralelo (no palabra por palabra), lo que hace el entrenamiento más eficiente y las respuestas más coherentes. Es la base de los LLM (GPT, BERT, Claude, Nova...).<br><b>Por qué no las otras:</b><ul><li>Conexiones recurrentes: describen las RNN, que procesan secuencialmente.</li><li>Filtros convolucionales: describen las CNN (visión por computadora).</li><li>Generador vs discriminador: describe una GAN.</li></ul>",
-    tags:["transformers","llm"], ref:"d2-genai-concepts", mock:null, src:"new" },
+    tags:["transformers","llm"], ref:"d2-genai-concepts", mock:2, src:"new" },
 
   { id:"d2-005", d:2, task:"2.1", type:"single",
     q:"A marketing agency wants to generate photorealistic images from text prompts such as 'a cat working on a laptop'. The model it chooses is trained by gradually adding noise to images and learning to reverse that process. Which type of model is this?",
@@ -42,7 +42,7 @@ AIF.addQuestions([
     m:["Two networks, a generator and a discriminator, are trained in competition to produce realistic synthetic data","An encoder compresses input into a latent space and a decoder reconstructs or generates new samples from it","Learns to remove noise step by step to create an image from random noise","Trained on massive text corpora to predict the next token using self-attention","Splits data into branches based on feature thresholds"],
     a:[3,2,0,1],
     e:"<ul><li><b>LLM (transformer)</b>: predice el siguiente token usando self-attention; texto, resumen, chat, código.</li><li><b>Diffusion</b>: parte de ruido y lo elimina paso a paso; generación de imágenes.</li><li><b>GAN</b>: generador vs discriminador; datos sintéticos realistas y data augmentation.</li><li><b>VAE</b>: encoder a espacio latente + decoder; generación y compresión de datos.</li></ul>La opción sobrante («ramas según umbrales de atributos») describe un <b>árbol de decisión</b>, un modelo de ML clásico, no generativo.",
-    tags:["diffusion","gan","vae","transformers"], ref:"d2-genai-concepts", mock:2, src:"new" },
+    tags:["diffusion","gan","vae","transformers"], ref:"d2-genai-concepts", mock:null, src:"new" },
 
   { id:"d2-007", d:2, task:"2.1", type:"single",
     q:"An insurance company wants a single model that accepts a photo of a damaged car together with the customer's text description and returns a written damage summary. Which type of model meets this requirement?",
@@ -56,7 +56,7 @@ AIF.addQuestions([
     o:["A small model trained from scratch on a labeled dataset to perform exactly one task","A collection of hand-written if-then rules created by domain experts","A model that each customer must pre-train on its own data before using it","A very large model pre-trained on broad, mostly unlabeled data that can be adapted to many downstream tasks"],
     a:3,
     e:"Un <b>foundation model</b> es un modelo muy grande, <b>preentrenado con enormes volúmenes de datos (mayormente sin etiquetar)</b>, de propósito general, que puede adaptarse (prompting, RAG, fine-tuning) a muchas tareas: resumen, chat, extracción, generación de imágenes, etc.<br><b>Por qué no las otras:</b><ul><li>Modelo pequeño para una sola tarea: describe el ML tradicional específico de tarea.</li><li>Reglas if-then: es un sistema experto (IA simbólica), no ML.</li><li>No necesitas preentrenarlo tú: ya viene preentrenado; el preentrenamiento cuesta millones de dólares y lo hace el proveedor.</li></ul>",
-    tags:["foundation-models"], ref:"d2-genai-concepts", mock:null, src:"new" },
+    tags:["foundation-models"], ref:"d2-genai-concepts", mock:3, src:"new" },
 
   { id:"d2-009", d:2, task:"2.1", type:"multi",
     q:"A retail company is prioritizing AI projects. Which use cases are BEST suited for generative AI? (Select TWO.)",
@@ -78,14 +78,14 @@ AIF.addQuestions([
     o:["Context","Instructions","Input data","Output indicator"],
     a:3,
     e:"Un prompt bien diseñado suele tener: <b>Instructions</b> (la tarea), <b>Context</b> (información externa que guía al modelo), <b>Input data</b> (el contenido sobre el que se trabaja) y <b>Output indicator</b> (el tipo o formato de la salida). Pedir un JSON con campos concretos es el <b>output indicator</b>.<br><b>Por qué no las otras:</b><ul><li>Context: información de fondo (p. ej., «soy profesor de un curso para principiantes»).</li><li>Instructions: qué hacer (p. ej., «extrae los datos de la factura»).</li><li>Input data: el texto de la factura en sí.</li></ul>",
-    tags:["prompt-engineering"], ref:"d2-genai-concepts", mock:null, src:"new" },
+    tags:["prompt-engineering"], ref:"d2-genai-concepts", mock:1, src:"new" },
 
   { id:"d2-012", d:2, task:"2.1", type:"order",
     q:"Arrange the following stages of the foundation model lifecycle in the correct order.",
     o:["Deployment","Data selection","Fine-tuning","Pre-training","Evaluation"],
     a:[1,3,2,4,0],
     e:"Ciclo de vida de un FM: <b>Data selection</b> (y model selection) → <b>Pre-training</b> (self-supervised, datos masivos sin etiquetar) → <b>Fine-tuning</b> (datos específicos, a menudo etiquetados) → <b>Evaluation</b> (métricas, benchmarks, evaluación humana) → <b>Deployment</b> → <b>Feedback</b> (monitorear y retroalimentar para mejorar continuamente).<br>Trampa: no se evalúa una sola vez al final; la etapa de feedback cierra el ciclo y puede disparar un nuevo fine-tuning.",
-    tags:["fm-lifecycle"], ref:"d2-fm-lifecycle", mock:3, src:"new" },
+    tags:["fm-lifecycle"], ref:"d2-fm-lifecycle", mock:null, src:"new" },
 
   { id:"d2-013", d:2, task:"2.1", type:"single",
     q:"During pre-training, a foundation model learns language by predicting masked or next words in billions of sentences, without anyone labeling the data. Which learning approach is this?",
@@ -198,7 +198,7 @@ AIF.addQuestions([
     o:["Outputs can vary for the same input (nondeterminism)","It is difficult to explain how the model produced a specific output (limited interpretability)","LLMs cannot understand natural language questions","Every new task requires writing explicit rule-based code","LLMs can only produce outputs that already exist verbatim in their training data"],
     a:[0,1],
     e:"Limitaciones reconocidas de la GenAI: <b>alucinaciones</b>, <b>inexactitud</b>, <b>no determinismo</b>, <b>baja interpretabilidad</b>, sesgos y toxicidad, corte de conocimiento (knowledge cutoff), riesgos de seguridad/privacidad y costo de cómputo. En un contexto regulado, no poder explicar ni reproducir una salida es un riesgo clave; se mitiga con revisión humana (human-in-the-loop).<br><b>Por qué no las otras:</b><ul><li>Entender lenguaje natural es una de sus principales <b>capacidades</b>.</li><li>No necesitan código de reglas por tarea: se adaptan con prompts (adaptabilidad).</li><li>Generan contenido <b>nuevo</b>; no se limitan a copiar texto literal.</li></ul>",
-    tags:["nondeterminism","interpretability","genai-limitations"], ref:"d2-genai-limits", mock:null, src:"new" },
+    tags:["nondeterminism","interpretability","genai-limitations"], ref:"d2-genai-limits", mock:2, src:"new" },
 
   { id:"d2-029", d:2, task:"2.2", type:"single",
     q:"A lender must give regulators a clear explanation of exactly which factors led to each loan rejection. The data science team proposes using a large language model to make the decisions. Which concern is MOST relevant?",
@@ -227,7 +227,7 @@ AIF.addQuestions([
     m:["Total revenue a customer is expected to generate over the entire relationship","Percentage of interactions that end in a desired action, such as a purchase","Ability of the model to perform well across tasks from different domains or product categories","Average revenue generated per user attributed to the application","Use of compute, time, and resources to complete tasks (for example, reduced handling time)","Overlap of n-grams between a generated summary and a reference summary"],
     a:[1,3,0,2,4],
     e:"<ul><li><b>Conversion rate</b>: % de interacciones que terminan en la acción deseada (compra, registro).</li><li><b>ARPU</b>: ingreso promedio por usuario atribuido a la app.</li><li><b>CLV</b>: valor total que un cliente genera durante toda su relación con la empresa (lealtad, retención).</li><li><b>Cross-domain performance</b>: rendimiento del modelo en tareas de distintos dominios.</li><li><b>Efficiency</b>: uso de cómputo/tiempo/recursos (p. ej., menor tiempo de atención).</li></ul>La opción sobrante (solapamiento de n-gramas) es <b>ROUGE</b>, una métrica <b>técnica</b> de evaluación de resúmenes, no de negocio.",
-    tags:["business-metrics"], ref:"d2-genai-limits", mock:2, src:"new" },
+    tags:["business-metrics"], ref:"d2-genai-limits", mock:null, src:"new" },
 
   { id:"d2-033", d:2, task:"2.2", type:"single",
     q:"An online store uses an FM to generate personalized product descriptions. Leadership wants to know whether visitors who see the generated descriptions are more likely to complete a purchase. Which metric should the company track?",

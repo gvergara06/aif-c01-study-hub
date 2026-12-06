@@ -9,11 +9,11 @@
 
   function setup(main) {
     const am = App.state.activeMock;
-    const fixedCount = f => App.data.questions.filter(q => q.mock === f).length;
+    const fixedCount = f => App.data.questions.filter(q => q.mock === f && Engine.isExamType(q)).length;
     const history = App.state.mocks.slice(-5).reverse();
     main.innerHTML = `
       <h1>🎓 Simulacros</h1>
-      <p class="muted">65 preguntas · 90 minutos · aprobación referencial 70% (≈700/1000). Sin penalización por adivinar: responde todo.</p>
+      <p class="muted">65 preguntas · 90 minutos · aprobación referencial 70% (≈700/1000). Sin penalización por adivinar: responde todo. Solo opción múltiple y respuesta múltiple, como el examen real (guía v1.2).</p>
       ${am ? `<div class="card warn"><b>Tienes un simulacro en curso</b> (${am.mode === 'exam' ? 'modo examen' : 'modo estudio'}, ${Object.keys(am.responses).length}/${am.qids.length} respondidas).
         <div class="row gap"><a class="btn primary" href="#/mock/run">Reanudar</a><button class="btn danger" id="abandon">Abandonar</button></div></div>` : ''}
       <div class="card form">

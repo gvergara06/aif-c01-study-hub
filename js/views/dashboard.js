@@ -51,7 +51,7 @@
       <section class="hero">
         <div>
           <h1>Hub de Estudio <span>AWS Certified AI Practitioner (AIF-C01)</span></h1>
-          <p>65 preguntas (50 puntúan + 15 no puntúan) · 90 min · aprobación 700/1000 · sin penalización por adivinar · tipos: única, múltiple, ordenar, emparejar.</p>
+          <p>65 preguntas (50 puntúan + 15 no puntúan) · 90 min · aprobación 700/1000 · sin penalización por adivinar · tipos (guía v1.2): opción múltiple y respuesta múltiple.</p>
         </div>
         <div class="countdown">
           ${left == null ? '<div class="cd-n">¿Fecha?</div>' : left > 0 ? `<div class="cd-n">${left}</div><div>día${left === 1 ? '' : 's'} para el examen</div>` : left === 0 ? '<div class="cd-n">HOY</div><div>¡Éxito! 💪</div>' : '<div class="cd-n">✓</div><div>examen pasado</div>'}

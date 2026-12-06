@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   const { esc } = App;
-  const TYPE_LABEL = { single: 'Opción única', multi: 'Respuesta múltiple', order: 'Ordenar', match: 'Emparejar' };
+  const TYPE_LABEL = { single: 'Opción múltiple', multi: 'Respuesta múltiple', order: 'Ordenar · formato de estudio', match: 'Emparejar · formato de estudio' };
 
   function hashSeed(str) { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 13), 1103515245) + 12345) >>> 0) / 4294967296; }
 
@@ -18,7 +18,7 @@
 
     const head = `<div class="q-meta">
         <span class="chip d${q.d}">${App.domainShort(q.d)} · ${esc(q.task || '')}</span>
-        <span class="chip ghost">${TYPE_LABEL[q.type]}</span>
+        <span class="chip ghost" ${Engine.isExamType(q) ? '' : 'title="Este formato ya no aparece en el examen (guía v1.2). Sirve para afianzar conceptos."'}>${TYPE_LABEL[q.type]}</span>
         ${opts.number ? `<span class="q-num">${opts.number}${opts.total ? ' / ' + opts.total : ''}</span>` : ''}
         <button class="flag ${flagged ? 'on' : ''}" title="Marcar para repasar" data-flag>${flagged ? '★' : '☆'}</button>
       </div>

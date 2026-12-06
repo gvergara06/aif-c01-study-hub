@@ -19,7 +19,7 @@ AIF.addQuestions([
   o:["Make the S3 bucket public for the duration of the job","Remove SSE-KMS encryption from the bucket","Enable Amazon Macie on the bucket","Update the IAM service role used by the job to allow reading the S3 objects and kms:Decrypt on the customer managed key"],
   a:3,
   e:"Bedrock actúa en tu nombre mediante un <b>IAM service role</b>. Ese rol necesita permiso para leer los objetos de S3 <b>y</b> para usar la clave de KMS (<b>kms:Decrypt</b>); si falta alguno, el trabajo falla.<ul><li>Hacer público el bucket o quitar el cifrado debilita la seguridad.</li><li><b>Macie</b> descubre PII; no otorga permisos.</li></ul>",
-  tags:["iam","kms","encryption"], ref:"d5-security", mock:null, src:"new" },
+  tags:["iam","kms","encryption"], ref:"d5-security", mock:3, src:"new" },
 
 { id:"d5-004", d:5, task:"5.1", type:"single",
   q:"An application runs in private subnets of a VPC that has no internet access. It must call Amazon Bedrock, and security policy forbids traffic to Bedrock from traversing the public internet. Which solution meets these requirements?",
@@ -76,7 +76,7 @@ AIF.addQuestions([
   m:["Malicious or biased data intentionally introduced into a model's training dataset","Crafted instructions in the input that override the application's intended behavior","Circumventing the model's safety constraints to obtain restricted content or functionality","Unintended disclosure of the system prompt or of previous inputs","Throttling errors caused by too many requests"],
   a:[1,0,2,3],
   e:"<ul><li><b>Prompt injection</b>: instrucciones incrustadas en la entrada (o en documentos recuperados) que secuestran el comportamiento.</li><li><b>Poisoning</b>: contaminar los datos de entrenamiento para producir salidas sesgadas o dañinas.</li><li><b>Jailbreaking</b>: evadir las restricciones de seguridad/ética del modelo.</li><li><b>Prompt leaking</b>: revelar el prompt de sistema o entradas anteriores.</li></ul>El throttling es un límite de cuota, no una amenaza de seguridad del prompt.",
-  tags:["prompt-injection","threats"], ref:"d5-genai-security", mock:3, src:"new" },
+  tags:["prompt-injection","threats"], ref:"d5-genai-security", mock:null, src:"new" },
 
 { id:"d5-012", d:5, task:"5.1", type:"single",
   q:"A generative AI application uses AWS Lambda functions and container images stored in Amazon ECR. The security team needs continuous, automated scanning of these resources for known software vulnerabilities (CVEs) as part of vulnerability management. Which service should the team use?",
@@ -139,7 +139,7 @@ AIF.addQuestions([
   o:["AWS Config","Amazon CloudWatch metrics","AWS CloudTrail","AWS Trusted Advisor"],
   a:2,
   e:"<b>AWS CloudTrail</b> registra el historial de llamadas a la API (consola, SDK, CLI, servicios): <b>quién</b>, <b>qué</b> y <b>cuándo</b>. Regla del examen: 'si se borró un recurso, investiga CloudTrail primero'.<ul><li><b>Config</b> muestra cómo cambió la configuración (y puede enlazar a eventos de CloudTrail), pero la identidad que hizo la llamada viene de CloudTrail.</li><li>Las métricas de CloudWatch no registran quién llamó a una API.</li><li>Trusted Advisor da recomendaciones.</li></ul>",
-  tags:["cloudtrail","audit"], ref:"d5-governance", mock:null, src:"new" },
+  tags:["cloudtrail","audit"], ref:"d5-governance", mock:2, src:"new" },
 
 { id:"d5-021", d:5, task:"5.2", type:"single",
   q:"A startup wants a no-setup, high-level assessment of its AWS account with recommendations across cost optimization, performance, security, fault tolerance, service limits, and operational excellence. Which service should it use?",
@@ -154,7 +154,7 @@ AIF.addQuestions([
   m:["Best-practice checks for cost, security, fault tolerance, performance, and service limits","Record API activity: who did what, and when","Discover PII in Amazon S3","Scan EC2 instances, container images, and Lambda functions for software vulnerabilities","Record resource configurations over time and evaluate compliance against rules","Download AWS compliance reports (SOC, ISO, PCI) and agreements"],
   a:[4,1,5,3,0],
   e:"<ul><li><b>Config</b> → configuración en el tiempo + reglas de cumplimiento.</li><li><b>CloudTrail</b> → auditoría de llamadas a API.</li><li><b>Artifact</b> → reportes y acuerdos de cumplimiento de AWS.</li><li><b>Inspector</b> → vulnerabilidades de software.</li><li><b>Trusted Advisor</b> → recomendaciones de buenas prácticas.</li></ul>'Descubrir PII en S3' es <b>Amazon Macie</b> (opción sobrante).",
-  tags:["config","cloudtrail","artifact"], ref:"d5-governance", mock:2, src:"new" },
+  tags:["config","cloudtrail","artifact"], ref:"d5-governance", mock:null, src:"new" },
 
 { id:"d5-023", d:5, task:"5.2", type:"single",
   q:"A company is building its own customer-support application that calls a base foundation model in Amazon Bedrock through the API and adds company documents with RAG. The model itself is not modified. Under the AWS Generative AI Security Scoping Matrix, which scope applies?",

@@ -12,7 +12,7 @@ con enfoque *practice-first*: preguntar → revisar error → leer solo lo falla
 - Dashboard: cuenta regresiva (fecha configurable), plan de 5 días con "Hoy toca…",
   % acierto por dominio (pesos oficiales D1 20 / D2 24 / D3 28 / D4 14 / D5 14), puntos débiles.
 - Banco ~300 preguntas en inglés con explicación en español; tipos: single, multiple,
-  ordering, matching. Cada pregunta: dominio, tarea oficial (p. ej. 3.1), tags, referencia
+  más ordering/matching solo como formato de estudio en Práctica (los simulacros usan solo single/multi). Cada pregunta: dominio, tarea oficial (p. ej. 3.1), tags, referencia
   a sección del cheat sheet.
 - Modos: práctica por dominio, solo falladas, marcadas; simulacro aleatorio de 65 con pesos
   oficiales; 3 simulacros fijos; timer 90 min; revisión final; historial de intentos.

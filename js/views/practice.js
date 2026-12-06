@@ -5,8 +5,9 @@
   const MODES = { all: 'Todas', new: 'Nuevas (sin responder)', wrong: 'Solo falladas', flagged: 'Marcadas ★' };
 
   function setup(main, params) {
-    const p = { d: params.d || '', mode: params.mode || 'all', feedback: params.feedback || 'instant', n: params.n || '20', tag: params.tag || '', ref: params.ref || '' };
-    const count = () => App.filterQuestions({ d: p.d || null, mode: p.mode, tag: p.tag || null, ref: p.ref || null }).length;
+    const p = { d: params.d || '', mode: params.mode || 'all', feedback: params.feedback || 'instant', n: params.n || '20', tag: params.tag || '', ref: params.ref || '', fmt: params.fmt || 'all' };
+    const pool = () => App.filterQuestions({ d: p.d || null, mode: p.mode, tag: p.tag || null, ref: p.ref || null }).filter(q => p.fmt === 'all' || Engine.isExamType(q));
+    const count = () => pool().length;
     main.innerHTML = `
       <h1>📝 Práctica</h1>
       <p class="muted">Preguntas en inglés como en el examen; explicaciones en español. Las que falles quedan en "Solo falladas".</p>
@@ -20,6 +21,11 @@
             <option value="instant" ${p.feedback === 'instant' ? 'selected' : ''}>Inmediata (después de cada pregunta)</option>
             <option value="block" ${p.feedback === 'block' ? 'selected' : ''}>Al final del bloque</option>
           </select></label>
+        <label>Formato
+          <select id="p-fmt">
+            <option value="all" ${p.fmt === 'all' ? 'selected' : ''}>Todos (incluye ordenar/emparejar como estudio)</option>
+            <option value="exam" ${p.fmt === 'exam' ? 'selected' : ''}>Solo formato examen (opción y respuesta múltiple)</option>
+          </select></label>
         <label>Cantidad
           <select id="p-n">${['10', '20', '40', 'all'].map(n => `<option value="${n}" ${p.n === n ? 'selected' : ''}>${n === 'all' ? 'Todas las disponibles' : n}</option>`).join('')}</select></label>
         ${p.tag ? `<div class="pill">Tema: <b>${esc(p.tag)}</b> <a href="#/practice">quitar</a></div>` : ''}
@@ -27,7 +33,7 @@
         <div class="row"><span id="p-count" class="muted"></span><button class="btn primary" id="p-start">Comenzar</button></div>
       </div>`;
     const upd = () => {
-      p.d = App.$('#p-d').value; p.mode = App.$('#p-mode').value; p.feedback = App.$('#p-fb').value; p.n = App.$('#p-n').value;
+      p.d = App.$('#p-d').value; p.mode = App.$('#p-mode').value; p.feedback = App.$('#p-fb').value; p.n = App.$('#p-n').value; p.fmt = App.$('#p-fmt').value;
       const c = count();
       App.$('#p-count').textContent = `${c} pregunta(s) disponibles`;
       App.$('#p-start').disabled = c === 0;
@@ -35,7 +41,7 @@
     App.$$('select', main).forEach(s => s.onchange = upd);
     upd();
     App.$('#p-start').onclick = () => {
-      let qs = Engine.shuffle(App.filterQuestions({ d: p.d || null, mode: p.mode, tag: p.tag || null, ref: p.ref || null }));
+      let qs = Engine.shuffle(pool());
       if (p.n !== 'all') qs = qs.slice(0, Number(p.n));
       App.session = { qids: qs.map(q => q.id), idx: 0, responses: {}, done: {}, feedback: p.feedback, finished: false };
       App.go('#/practice/run');

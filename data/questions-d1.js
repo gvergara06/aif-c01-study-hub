@@ -30,7 +30,7 @@ AIF.addQuestions([
        "The model creates its own pseudo-labels from unlabeled text, for example by predicting the next word."],
     a:[0,2],
     e:"El <b>aprendizaje supervisado</b> usa <b>datos etiquetados</b> (entrada + respuesta correcta) para aprender a mapear entradas a salidas conocidas; sus tareas típicas son <b>clasificación</b> (categoría) y <b>regresión</b> (valor numérico).<ul><li><b>Agrupaciones sin etiquetas</b>: describe el aprendizaje no supervisado (clustering).</li><li><b>Agente con recompensas</b>: describe el aprendizaje por refuerzo (RL).</li><li><b>Pseudo-etiquetas a partir de texto sin etiquetar</b>: describe el aprendizaje auto-supervisado (self-supervised), usado para preentrenar LLMs.</li></ul>",
-    tags:["learning-types","ai-ml-basics"], ref:"d1-ai-ml-basics", mock:null, src:"new" },
+    tags:["learning-types","ai-ml-basics"], ref:"d1-ai-ml-basics", mock:1, src:"new" },
 
   { id:"d1-004", d:1, task:"1.1", type:"single",
     q:"How are foundation models such as large language models (LLMs) typically pre-trained?",
@@ -178,7 +178,7 @@ AIF.addQuestions([
     o:["Classification","Clustering, such as k-means","Regression","Reinforcement learning"],
     a:1,
     e:"Sin etiquetas y con el objetivo de <b>descubrir grupos</b> = <b>clustering</b> (no supervisado), por ejemplo k-means para <b>segmentación de clientes</b>.<ul><li><b>Clasificación</b>: requiere categorías predefinidas y datos etiquetados.</li><li><b>Regresión</b>: predice un valor numérico.</li><li><b>Reinforcement learning</b>: aprende acciones por recompensas en un entorno; no segmenta clientes.</li></ul>",
-    tags:["use-cases","clustering"], ref:"d1-ai-ml-basics", mock:null, src:"new" },
+    tags:["use-cases","clustering"], ref:"d1-ai-ml-basics", mock:3, src:"new" },
 
   { id:"d1-021", d:1, task:"1.2", type:"match",
     q:"Match each business requirement with the most appropriate ML technique.",
@@ -189,14 +189,14 @@ AIF.addQuestions([
     m:["Clustering","Regression","Anomaly detection","Classification","Reinforcement learning"],
     a:[1,3,0,2],
     e:"<ul><li><b>Ingresos en dólares</b> → <b>regresión</b> (valor continuo).</li><li><b>Spam / no spam</b> → <b>clasificación</b> (categoría discreta, datos etiquetados).</li><li><b>Agrupar artículos sin categorías</b> → <b>clustering</b> (no supervisado).</li><li><b>Lecturas inusuales</b> → <b>detección de anomalías</b> (valores atípicos; también se usa en fraude).</li></ul><b>Reinforcement learning</b> sobra: sirve para agentes que aprenden por recompensas (robótica, juegos), no para estos casos.",
-    tags:["use-cases","regression","classification","clustering"], ref:"d1-ai-ml-basics", mock:3, src:"new" },
+    tags:["use-cases","regression","classification","clustering"], ref:"d1-ai-ml-basics", mock:null, src:"new" },
 
   { id:"d1-022", d:1, task:"1.2", type:"single",
     q:"A contact center wants to convert recorded customer calls into text and then determine whether each customer was satisfied or frustrated. Which combination of AWS services meets these requirements with the LEAST development effort?",
     o:["Amazon Transcribe and Amazon Comprehend","Amazon Polly and Amazon Comprehend","Amazon Transcribe and Amazon Translate","Amazon Lex and Amazon Rekognition"],
     a:0,
     e:"<b>Amazon Transcribe</b> convierte voz a texto (speech-to-text, ASR) y <b>Amazon Comprehend</b> analiza el texto para obtener el <b>sentimiento</b> (positivo, negativo, neutral, mixto). Ambos son servicios gestionados preentrenados.<ul><li><b>Polly</b>: hace lo contrario, texto a voz (text-to-speech).</li><li><b>Translate</b>: traduce entre idiomas; no detecta sentimiento.</li><li><b>Lex</b> construye chatbots y <b>Rekognition</b> analiza imágenes/video; ninguno transcribe ni analiza sentimiento de llamadas grabadas.</li></ul>",
-    tags:["ai-services","transcribe","comprehend"], ref:"d1-aws-ai-services", mock:null, src:"new" },
+    tags:["ai-services","transcribe","comprehend"], ref:"d1-aws-ai-services", mock:2, src:"new" },
 
   { id:"d1-023", d:1, task:"1.2", type:"match",
     q:"Match each requirement with the AWS managed AI service that meets it.",
@@ -207,7 +207,7 @@ AIF.addQuestions([
     m:["Amazon Lex","Amazon Comprehend","Amazon Polly","Amazon Transcribe","Amazon Translate","Amazon Textract"],
     a:[2,3,4,0],
     e:"<ul><li><b>Texto → voz</b>: <b>Amazon Polly</b> (TTS; soporta SSML y lexicons).</li><li><b>Audio → subtítulos</b>: <b>Amazon Transcribe</b> (speech-to-text).</li><li><b>Traducir/localizar</b>: <b>Amazon Translate</b>.</li><li><b>Chatbot con intents y slots</b>: <b>Amazon Lex</b> (misma tecnología que Alexa; se integra con Lambda para cumplir el intent).</li></ul>Sobran <b>Comprehend</b> (NLP: sentimiento, entidades, PII) y <b>Textract</b> (extraer texto, formularios y tablas de documentos escaneados).",
-    tags:["ai-services","polly","transcribe","lex"], ref:"d1-aws-ai-services", mock:2, src:"new" },
+    tags:["ai-services","polly","transcribe","lex"], ref:"d1-aws-ai-services", mock:null, src:"new" },
 
   { id:"d1-024", d:1, task:"1.2", type:"single",
     q:"An insurance company receives thousands of scanned claim forms every day. It needs to extract printed and handwritten text, key-value pairs (such as 'Policy number: 12345'), and tables without building a custom model. Which AWS service should it use?",
@@ -268,14 +268,14 @@ AIF.addQuestions([
     o:["Feature engineering","Data collection","Model training","Exploratory data analysis (EDA)","Data preprocessing"],
     a:[1,3,4,0,2],
     e:"Orden del pipeline según la guía del examen: <b>data collection → EDA → data preprocessing → feature engineering → model training</b> → hyperparameter tuning → evaluation → deployment → monitoring.<ul><li><b>EDA</b>: entender los datos (estadísticas, visualizaciones, matriz de correlación).</li><li><b>Preprocessing</b>: limpiar, tratar nulos, formatear.</li><li><b>Feature engineering</b>: crear, seleccionar y transformar variables.</li><li>Solo entonces se <b>entrena</b>.</li></ul>",
-    tags:["ml-lifecycle","ml-pipeline"], ref:"d1-ml-lifecycle", mock:2, src:"new" },
+    tags:["ml-lifecycle","ml-pipeline"], ref:"d1-ml-lifecycle", mock:null, src:"new" },
 
   { id:"d1-031", d:1, task:"1.3", type:"order",
     q:"Arrange the following later stages of an ML pipeline in the correct order.",
     o:["Deployment","Hyperparameter tuning","Monitoring","Model training","Model evaluation"],
     a:[3,1,4,0,2],
     e:"<b>Model training → hyperparameter tuning → model evaluation → deployment → monitoring</b>.<ul><li>El <b>tuning</b> busca la mejor configuración (learning rate, epochs, batch size), por ejemplo con SageMaker Automatic Model Tuning.</li><li>La <b>evaluación</b> usa datos de prueba no vistos y compara contra las métricas de negocio antes de desplegar.</li><li>El <b>monitoreo</b> en producción detecta drift y dispara el reentrenamiento: el ciclo es iterativo.</li></ul>",
-    tags:["ml-lifecycle","ml-pipeline"], ref:"d1-ml-lifecycle", mock:3, src:"new" },
+    tags:["ml-lifecycle","ml-pipeline"], ref:"d1-ml-lifecycle", mock:null, src:"new" },
 
   { id:"d1-032", d:1, task:"1.3", type:"order",
     q:"A company runs a churn prediction model in production. Arrange the steps of its automated MLOps retraining loop in the correct order.",
@@ -292,14 +292,14 @@ AIF.addQuestions([
     o:["Amazon SageMaker Canvas","Amazon Quick","Kiro","Amazon Transcribe"],
     a:2,
     e:"<b>Kiro</b> es el entorno de desarrollo con IA agéntica de AWS (IDE, CLI): su enfoque <b>spec-driven</b> convierte requisitos en specs (requirements, design, tasks) y usa agentes, hooks y steering para implementarlos. Encaja en la etapa de <b>desarrollo</b> de una aplicación de IA.<ul><li><b>SageMaker Canvas</b>: crear modelos ML sin código para analistas, no desarrollar aplicaciones.</li><li><b>Amazon Quick</b>: asistente agéntico para empleados de negocio (evolucionó de QuickSight, incluye Quick Sight para BI y retoma el rol de asistente empresarial de Amazon Q Business); no es un IDE.</li><li><b>Transcribe</b>: voz a texto.</li></ul>",
-    tags:["ml-lifecycle","kiro","amazon-quick"], ref:"d1-ml-lifecycle", mock:null, src:"new" },
+    tags:["ml-lifecycle","kiro","amazon-quick"], ref:"d1-ml-lifecycle", mock:2, src:"new" },
 
   { id:"d1-034", d:1, task:"1.3", type:"single",
     q:"During data preparation, a data scientist converts each customer's date of birth into an 'age' column and scales purchase amounts to a common range. Which ML pipeline stage does this represent?",
     o:["Feature engineering","Hyperparameter tuning","Model evaluation","Model monitoring"],
     a:0,
     e:"<b>Feature engineering</b>: usar conocimiento del dominio para <b>crear</b> (extraer la edad de la fecha de nacimiento), <b>seleccionar</b> y <b>transformar</b> (normalizar/escalar) variables para mejorar el modelo.<ul><li><b>Hyperparameter tuning</b>: ajusta la configuración del algoritmo (learning rate, epochs), no los datos.</li><li><b>Evaluation</b>: mide el desempeño con métricas sobre datos de prueba.</li><li><b>Monitoring</b>: vigila el modelo ya desplegado en producción.</li></ul>",
-    tags:["ml-lifecycle","feature-engineering"], ref:"d1-ml-lifecycle", mock:null, src:"new" },
+    tags:["ml-lifecycle","feature-engineering"], ref:"d1-ml-lifecycle", mock:3, src:"new" },
 
   { id:"d1-035", d:1, task:"1.3", type:"single",
     q:"Six months after deployment, a loan-approval model is becoming less accurate because the distribution of applicant incomes has shifted. The company wants to detect this automatically and receive alerts when production data deviates from the training baseline. Which SageMaker AI feature should it use?",
@@ -313,7 +313,7 @@ AIF.addQuestions([
     o:["SageMaker Clarify","SageMaker Canvas","SageMaker Pipelines","SageMaker Model Cards"],
     a:2,
     e:"<b>SageMaker Pipelines</b> es el servicio de <b>CI/CD para ML</b>: define flujos de pasos (processing, training, tuning, AutoML, model, ClarifyCheck, QualityCheck) que se ejecutan de forma <b>repetible y automatizada</b>, eliminando pasos manuales.<ul><li><b>Clarify</b>: detección de sesgo y explicabilidad.</li><li><b>Canvas</b>: interfaz no-code para crear modelos, no orquestación MLOps.</li><li><b>Model Cards</b>: documentación de gobernanza (uso previsto, riesgos), no automatización.</li></ul>",
-    tags:["mlops","sagemaker-pipelines"], ref:"d1-sagemaker", mock:null, src:"new" },
+    tags:["mlops","sagemaker-pipelines"], ref:"d1-sagemaker", mock:3, src:"new" },
 
   { id:"d1-037", d:1, task:"1.3", type:"match",
     q:"Match each requirement with the Amazon SageMaker AI feature that meets it.",
@@ -324,14 +324,14 @@ AIF.addQuestions([
     m:["SageMaker Model Registry","SageMaker Clarify","SageMaker Data Wrangler","SageMaker Feature Store","SageMaker Ground Truth"],
     a:[1,3,0,2],
     e:"<ul><li><b>Sesgo + explicabilidad</b> → <b>Clarify</b> (bias pre y post entrenamiento; feature attribution).</li><li><b>Repositorio de features</b> → <b>Feature Store</b> (online para baja latencia y offline para entrenamiento; reutilización entre equipos).</li><li><b>Versiones y aprobación</b> → <b>Model Registry</b>.</li><li><b>Preparar datos visualmente</b> → <b>Data Wrangler</b> (también disponible dentro de SageMaker Canvas).</li></ul>Sobra <b>Ground Truth</b>: etiquetado de datos con humanos.",
-    tags:["sagemaker","sagemaker-clarify","feature-store"], ref:"d1-sagemaker", mock:3, src:"new" },
+    tags:["sagemaker","sagemaker-clarify","feature-store"], ref:"d1-sagemaker", mock:null, src:"new" },
 
   { id:"d1-038", d:1, task:"1.3", type:"single",
     q:"A company has 1 million unlabeled product images and needs high-quality labels to train an image classification model. It wants to use a mix of its own employees and a crowdsourced workforce, with automated labeling to reduce cost. Which AWS service should it use?",
     o:["Amazon SageMaker Ground Truth","Amazon Rekognition Custom Labels","Amazon Augmented AI (Amazon A2I)","SageMaker Model Monitor"],
     a:0,
     e:"<b>SageMaker Ground Truth</b> crea datasets etiquetados con fuerza laboral humana (<b>Amazon Mechanical Turk</b>, empleados propios o proveedores) y <b>etiquetado automático</b> (active learning) para reducir costos. Ground Truth Plus ofrece un equipo experto gestionado por AWS.<ul><li><b>Rekognition Custom Labels</b>: entrena un modelo de imágenes a partir de imágenes ya etiquetadas (pocos cientos); no es una plataforma de etiquetado masivo con crowdsourcing.</li><li><b>A2I</b>: revisión humana de <i>predicciones en producción</i> de baja confianza, no la creación del dataset de entrenamiento.</li><li><b>Model Monitor</b>: monitoreo de modelos desplegados.</li></ul>",
-    tags:["data-labeling","sagemaker-ground-truth","human-review"], ref:"d1-sagemaker", mock:null, src:"new" },
+    tags:["data-labeling","sagemaker-ground-truth","human-review"], ref:"d1-sagemaker", mock:1, src:"new" },
 
   { id:"d1-039", d:1, task:"1.3", type:"single",
     q:"Business analysts at a retailer want to build an ML model that predicts which customers will respond to a promotion, using a CSV file of past campaign results. They do not know how to write code. Which AWS service lets them build the model and generate predictions through a visual, no-code interface?",
