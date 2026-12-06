@@ -110,7 +110,7 @@ AIF.addSections([
 <li><b>Amazon SageMaker AI</b>: construir, entrenar, desplegar y monitorear modelos ML de extremo a extremo.</li>
 <li><b>Amazon Bedrock</b>: consumir y personalizar FMs (prompts, RAG con Knowledge Bases, fine-tuning, agentes, guardrails).</li>
 <li><b>Kiro</b>: entorno de desarrollo con IA agéntica (IDE/CLI); desarrollo <b>spec-driven</b> (requirements → design → tasks), hooks y steering. Etapa de construcción de la aplicación.</li>
-<li><b>Amazon Quick</b> (Quick Suite): asistente agéntico para empleados, sucesor de Amazon Q Business; Quick Index (RAG gestionado), Quick Research, Quick Flows, Quick Automate y Quick Sight (BI, antes QuickSight). Etapa de consumo por usuarios de negocio.</li>
+<li><b>Amazon Quick</b> (Quick Suite; en la documentación más reciente aparece como «AWS Quick»): asistente agéntico para empleados; evolucionó de QuickSight y retoma el rol de asistente empresarial de Amazon Q Business; Quick Index (RAG gestionado), Quick Research, Quick Flows, Quick Automate y Quick Sight (BI, antes QuickSight). Etapa de consumo por usuarios de negocio.</li>
 </ul>
 
 <h3>MLOps: conceptos clave</h3>
@@ -152,7 +152,7 @@ AIF.addSections([
 <tr><th>Métrica</th><th>Significado</th></tr>
 <tr><td><b>MAE</b></td><td>Error absoluto medio entre predicción y valor real (menor = mejor).</td></tr>
 <tr><td><b>MAPE</b></td><td>Error absoluto medio en porcentaje.</td></tr>
-<tr><td><b>RMSE</b></td><td>Raíz del error cuadrático medio; penaliza más los errores grandes. RMSE = 5 → en promedio te desvías unas 5 unidades.</td></tr>
+<tr><td><b>RMSE</b></td><td>Raíz del error cuadrático medio; penaliza más los errores grandes. Se expresa en las mismas unidades que la variable: RMSE = 5 → error típico del orden de 5 unidades.</td></tr>
 <tr><td><b>R²</b></td><td>Proporción de la varianza explicada por el modelo (cerca de 1 = mejor). R² = 0.8 → el 80% de la variación se explica con las features.</td></tr>
 </table>
 <div class="tip">¿La salida es un número? → MAE/RMSE/R². ¿Es una categoría? → matriz de confusión, precision, recall, F1, AUC. Métricas de GenAI (ROUGE, BLEU, BERTScore, perplexity) se ven en el Dominio 3.</div>

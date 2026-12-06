@@ -15,7 +15,7 @@ AIF.addSections([
 <tr><td><b>Prompt caching</b></td><td>¿El modelo lo soporta?</td><td>Prefijos largos repetidos → caché = menos costo y latencia</td></tr>
 <tr><td>Licencia / cumplimiento</td><td>Términos del proveedor, región</td><td>Industrias reguladas</td></tr>
 </table>
-<p><b>Amazon Nova</b> (FMs de AWS en Bedrock): Micro (solo texto, menor latencia y costo), Lite (multimodal muy barato), Pro (equilibrio), Premier (el más capaz, mejor teacher para distillation), Canvas (imágenes), Reel (video), Sonic (voz). <b>Nova 2</b>: Lite, Sonic, Omni, Multimodal Embeddings (hasta 1M tokens de contexto). <b>Amazon Titan</b>: texto, embeddings e imagen.</p>
+<p><b>Amazon Nova</b> (FMs de AWS en Bedrock): Micro (solo texto, menor latencia y costo), Lite (multimodal muy barato), Pro (equilibrio), Premier (el más capaz, mejor teacher para distillation), Canvas (imágenes), Reel (video), Sonic (voz). <b>Nova 2</b>: Lite (hasta 1M tokens de contexto), Pro, Sonic (voz), Omni (multimodal). <b>Nova Multimodal Embeddings</b>: embeddings de texto, imagen, video y audio. <b>Amazon Titan</b>: texto, embeddings e imagen.</p>
 <h3>Parámetros de inferencia (inference parameters)</h3>
 <table>
 <tr><th>Parámetro</th><th>Bajo</th><th>Alto</th></tr>
@@ -77,8 +77,8 @@ AIF.addSections([
 <tr><td>Terceros</td><td>Pinecone, Redis Enterprise Cloud, MongoDB Atlas</td><td>Sí</td></tr>
 </table>
 <div class="tip">Palabras clave → servicio: "already uses PostgreSQL/SQL" → <b>Aurora/RDS pgvector</b>. "relationships / graph / GraphRAG" → <b>Neptune Analytics</b>. "lowest cost, durable, infrequent queries" → <b>S3 Vectors</b>. "single-digit millisecond, in-memory" → <b>MemoryDB</b>. "MongoDB-compatible JSON" → <b>DocumentDB</b>. "real-time search and analytics, k-NN" → <b>OpenSearch</b>.</div>
-<div class="trap">"Up-to-date information", "internal documents", "without retraining", "cite sources" → casi siempre <b>RAG / Knowledge Bases</b>, no fine-tuning. RAG no cambia el estilo ni el tono del modelo (eso es fine-tuning). Amazon Kendra es búsqueda empresarial inteligente (retriever para RAG), no una base de datos vectorial de propósito general.</div>
-<p><b>Amazon Quick</b> (sucesor de Amazon Q Business) ofrece RAG totalmente gestionado para empleados (Quick Index) sin construir la solución; Bedrock Knowledge Bases es para que tú construyas la aplicación.</p>
+<div class="trap">"Up-to-date information", "internal documents", "without retraining", "cite sources" → casi siempre <b>RAG / Knowledge Bases</b>, no fine-tuning. RAG no cambia el estilo ni el tono del modelo (eso es fine-tuning). Amazon Kendra es búsqueda empresarial inteligente (retriever para RAG), no una base de datos vectorial de propósito general; además ya no acepta clientes nuevos, así que úsalo solo como distractor.</div>
+<p><b>Amazon Quick</b> (Quick Suite, que integra capacidades de Amazon Q Business y QuickSight) ofrece RAG totalmente gestionado para empleados (Quick Index) sin construir la solución; Bedrock Knowledge Bases es para que tú construyas la aplicación.</p>
 ` },
 
   { id:"d3-prompting", d:3, title:"Prompt engineering: técnicas, buenas prácticas y riesgos", html:`
@@ -206,7 +206,7 @@ AIF.addSections([
 <tr><td><b>Evaluations</b></td><td>Evaluación automatizada de la calidad de agentes y herramientas</td></tr>
 <tr><td><b>Policy</b></td><td>Reglas deterministas sobre qué herramientas y acciones puede usar el agente</td></tr>
 </table>
-<div class="tip">"Multi-step tasks, call APIs, take actions" → <b>Bedrock Agents</b> (action groups). "Agent built with an open-source framework / any model, needs runtime, memory, identity, observability" → <b>AgentCore</b>. "Agentic assistant for employees, ready to use" → <b>Amazon Quick</b>. Para desarrolladores → <b>Amazon Q Developer</b>.</div>
+<div class="tip">"Multi-step tasks, call APIs, take actions" → <b>Bedrock Agents</b> (action groups). "Agent built with an open-source framework / any model, needs runtime, memory, identity, observability" → <b>AgentCore</b>. "Agentic assistant for employees, ready to use" → <b>Amazon Quick</b>. Para desarrolladores → <b>Kiro</b> (IDE agéntico, in-scope en v1.2) o Amazon Q Developer.</div>
 <div class="trap">Las knowledge bases solo <b>recuperan</b> información; no ejecutan acciones. Guardrails filtran contenido; no orquestan tareas. Un agente puede usar ambos.</div>
 ` },
 

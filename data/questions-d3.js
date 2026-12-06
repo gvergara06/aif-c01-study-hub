@@ -1,4 +1,4 @@
-/* Domain 3 - Applications of Foundation Models (28%) - new questions d3-001..d3-060 */
+/* Domain 3 - Applications of Foundation Models (28%) - new questions d3-001..d3-068 */
 AIF.addQuestions([
   /* ===================== Task 3.1 - Design considerations ===================== */
   { id:"d3-001", d:3, task:"3.1", type:"single",
@@ -38,7 +38,7 @@ AIF.addQuestions([
 
   { id:"d3-006", d:3, task:"3.1", type:"single",
     q:"Users report that responses from a text generation model are frequently cut off in the middle of a sentence. The prompt is well within the context window. Which change will MOST likely fix this issue?",
-    o:["Lower the temperature","Add a stop sequence","Increase Top P","Increase the maximum tokens (response length) parameter"],
+    o:["Lower the temperature to make the output more deterministic","Add a stop sequence at the end of each sentence","Increase Top P to widen the set of candidate tokens","Increase the maximum tokens (response length) parameter"],
     a:3,
     e:"Si la respuesta se corta a mitad de frase, el modelo alcanzó el límite de <b>maximum tokens / response length</b>. Aumentarlo permite respuestas completas (con más costo y latencia de salida).<ul><li><b>Temperature</b>: cambia la aleatoriedad, no la longitud permitida.</li><li><b>Stop sequence</b>: haría que el modelo se detenga antes, empeorando el problema.</li><li><b>Top P</b>: amplía las palabras candidatas, no el largo de la respuesta.</li></ul>",
     tags:["inference-parameters"], ref:"d3-model-selection", mock:null, src:"new" },
@@ -53,7 +53,7 @@ AIF.addQuestions([
 
   { id:"d3-008", d:3, task:"3.1", type:"single",
     q:"A developer sets Top P to 0.25 for a text generation model. What is the effect of this setting?",
-    o:["The model considers only the 25% least likely tokens, which increases creativity","The model samples only from the smallest set of most likely tokens whose cumulative probability reaches 25%, producing more focused output","The model generates at most 25% of the maximum output tokens","The model retrieves the top 25% of relevant chunks from the vector store"],
+    o:["The model samples only from the 25% least likely tokens, which makes the output more creative and diverse","The model samples only from the most likely tokens whose cumulative probability reaches 25%, giving more focused output","The model stops generating after it has produced 25% of the maximum number of output tokens","The model retrieves only the top 25% most relevant chunks from the vector store before generating"],
     a:1,
     e:"<b>Top P</b> (nucleus sampling) toma los tokens más probables hasta sumar la probabilidad indicada. Con 0.25 el conjunto de candidatos es pequeño: respuesta <b>más coherente y menos diversa</b>. Un Top P alto (0.99) considera muchas más palabras y da salidas más creativas.<ul><li>No usa los tokens <b>menos</b> probables.</li><li>No controla la <b>longitud</b> (eso es max tokens).</li><li>No tiene relación con la <b>recuperación</b> de RAG.</li></ul>",
     tags:["inference-parameters"], ref:"d3-model-selection", mock:null, src:"new" },
@@ -116,7 +116,7 @@ AIF.addQuestions([
 
   { id:"d3-017", d:3, task:"3.1", type:"single",
     q:"A company uses a large FM in Amazon Bedrock for a customer-support use case. Accuracy is excellent, but latency and cost are too high. The company has thousands of representative prompts but no labeled responses, and it wants a smaller model with accuracy close to the large model. Which approach meets these requirements?",
-    o:["Continued pre-training of the large model with the prompts","Increase Top K and lower the temperature of the large model","Amazon Bedrock Model Distillation, with the large model as teacher and a smaller model as student","Purchase Provisioned Throughput for the large model"],
+    o:["Continued pre-training of the large model with the collected prompts","Increase Top K and lower the temperature of the large model to speed it up","Amazon Bedrock Model Distillation, with the large model as the teacher","Purchase Provisioned Throughput with a 6-month commitment for the large model"],
     a:2,
     e:"<b>Model Distillation</b> transfiere conocimiento de un modelo grande (<b>teacher</b>) a uno pequeño (<b>student</b>). Solo aportas <b>prompts</b>: Bedrock genera las respuestas con el teacher y con ellas hace fine-tuning del student. Resultado: modelo más rápido y barato con precisión cercana.<ul><li><b>Continued pre-training</b>: usa datos sin etiquetar del dominio y mantiene el modelo grande (sigue caro y lento).</li><li><b>Top K / temperature</b>: no reducen costo ni latencia.</li><li><b>Provisioned Throughput</b>: reserva capacidad; no hace el modelo más pequeño ni necesariamente más barato.</li></ul>",
     tags:["distillation","cost-tradeoffs"], ref:"d3-customization", mock:3, src:"new" },
@@ -151,9 +151,9 @@ AIF.addQuestions([
 
   { id:"d3-022", d:3, task:"3.1", type:"single",
     q:"A support chatbot sends the same 50-page product manual as a prefix in every request, followed by a short user question. The company wants to reduce response latency and input token costs without changing models. What should the company do?",
-    o:["Increase the temperature","Switch to batch inference","Fine-tune the model with the manual every day","Enable prompt caching so the static manual prefix is reused across requests on a supported model"],
+    o:["Lower the temperature so the model generates responses faster","Switch to batch inference jobs with input files stored in Amazon S3","Fine-tune the model with the product manual every day","Enable prompt caching for the static product manual prefix"],
     a:3,
-    e:"<b>Prompt caching</b> guarda prefijos de prompt repetidos (documentos, system prompts, definiciones de herramientas). Las lecturas desde caché se cobran a una tarifa reducida y evitan reprocesar el contexto: <b>menos latencia y menos costo de tokens de entrada</b>. El contenido estático va al inicio y el variable al final.<ul><li><b>Temperature</b>: no afecta costo ni latencia.</li><li><b>Batch</b>: asíncrono, no sirve para un chatbot interactivo (y no admite prompt caching).</li><li><b>Fine-tuning diario</b>: caro, lento y no garantiza respuestas fieles al manual.</li></ul>",
+    e:"<b>Prompt caching</b> guarda prefijos de prompt repetidos (documentos, system prompts, definiciones de herramientas). Las lecturas desde caché se cobran a una tarifa reducida y evitan reprocesar el contexto: <b>menos latencia y menos costo de tokens de entrada</b>. El contenido estático va al inicio y el variable al final.<ul><li><b>Temperature</b>: no afecta costo ni latencia.</li><li><b>Batch</b>: asíncrono, no sirve para un chatbot interactivo (y prompt caching solo se admite en inferencia on-demand, no en batch).</li><li><b>Fine-tuning diario</b>: caro, lento y no garantiza respuestas fieles al manual.</li></ul>",
     tags:["prompt-caching","cost-latency"], ref:"d3-model-selection", mock:2, src:"new" },
 
   { id:"d3-023", d:3, task:"3.1", type:"single",
@@ -195,14 +195,14 @@ AIF.addQuestions([
 
   { id:"d3-028", d:3, task:"3.2", type:"single",
     q:"A healthcare marketing team uses an FM to write blog posts. The posts must never include dosage recommendations or mention competitor brands. Which prompt engineering technique directly addresses this requirement?",
-    o:["Zero-shot prompting","Negative prompting that explicitly states what the model must not include","Increasing Top P","Chain-of-thought prompting"],
+    o:["Zero-shot prompting that asks for the blog post without examples","Negative prompting that states what the model must not include","Increasing Top P so the model considers a wider range of words","Chain-of-thought prompting that asks the model to reason step by step"],
     a:1,
     e:"El <b>negative prompting</b> le dice explícitamente al modelo qué <b>no</b> incluir ('Do not include dosage recommendations or competitor names'): evita contenido no deseado y mantiene el foco. Para imponerlo en producción, complementa con <b>Guardrails</b> (denied topics, filtros de palabras).<ul><li><b>Zero-shot</b>: pedir la tarea sin ejemplos; no restringe contenido.</li><li><b>Top P alto</b>: más diversidad, más riesgo.</li><li><b>Chain-of-thought</b>: razonamiento paso a paso, no exclusión de contenido.</li></ul>",
     tags:["prompt-engineering","negative-prompting"], ref:"d3-prompting", mock:3, src:"new" },
 
   { id:"d3-029", d:3, task:"3.2", type:"single",
     q:"A model classifies support tickets into categories, but its outputs use inconsistent labels and formats. The team wants to fix this quickly without training the model. Which technique is MOST appropriate?",
-    o:["Continued pre-training","Zero-shot prompting with a shorter prompt","Increasing the temperature","Few-shot prompting with several example tickets and their correct labels"],
+    o:["Continued pre-training with a corpus of historical tickets","Zero-shot prompting with a shorter, simpler prompt","Increasing the temperature to let the model explore labels","Few-shot prompting with example tickets and their correct labels"],
     a:3,
     e:"El <b>few-shot prompting</b> incluye algunos ejemplos entrada→salida en el prompt; el modelo imita el formato y las etiquetas. Es rápido y no requiere entrenamiento (in-context learning).<ul><li><b>Continued pre-training</b>: entrenamiento costoso con datos sin etiquetar; no es 'rápido'.</li><li><b>Zero-shot más corto</b>: elimina guía; el problema empeora.</li><li><b>Temperature alta</b>: más variación, justo lo contrario.</li></ul>",
     tags:["prompt-engineering","few-shot"], ref:"d3-prompting", mock:null, src:"new" },
@@ -224,7 +224,7 @@ AIF.addQuestions([
 
   { id:"d3-032", d:3, task:"3.2", type:"multi",
     q:"Which TWO practices are recommended prompt engineering best practices? (Select TWO.)",
-    o:["Write specific, concise instructions that state the task, the context, and the desired output format","Keep prompts vague so the model can be more creative","Experiment iteratively: test prompt variants and compare their outputs","Always set the temperature to the maximum value","Avoid giving examples because they confuse the model"],
+    o:["Write specific, concise instructions that state the task, the context, and the desired output format","Keep prompts vague and open-ended so the model can decide what the task is","Experiment iteratively: test prompt variants and compare their outputs","Always set the temperature to the maximum value for every type of task","Avoid including examples in the prompt because they usually confuse the model"],
     a:[0,2],
     e:"Buenas prácticas: ser <b>específico y conciso</b>, dar contexto y formato de salida, <b>experimentar e iterar</b> comparando variantes (por ejemplo, con Bedrock Prompt Management), usar ejemplos cuando ayudan y aplicar <b>guardrails</b>.<ul><li><b>Prompts vagos</b>: dejan demasiado a la interpretación del modelo.</li><li><b>Temperature máxima siempre</b>: depende de la tarea; para respuestas factuales conviene baja.</li><li><b>Evitar ejemplos</b>: los ejemplos (few-shot) suelen mejorar la calidad y el formato.</li></ul>",
     tags:["prompt-engineering"], ref:"d3-prompting", mock:null, src:"new" },
@@ -260,7 +260,7 @@ AIF.addQuestions([
 
   { id:"d3-037", d:3, task:"3.2", type:"multi",
     q:"A company wants to reduce the risk of prompt injection attacks against its Amazon Bedrock chatbot. Which TWO actions help mitigate this risk? (Select TWO.)",
-    o:["Configure an Amazon Bedrock guardrail with the prompt attack filter","Increase the temperature to make responses less predictable","Add explicit instructions in the prompt template to ignore user content that tries to change the task, and clearly delimit the user input","Switch to a model with a larger context window","Purchase Provisioned Throughput"],
+    o:["Configure an Amazon Bedrock guardrail with the prompt attack filter","Increase the temperature to make responses less predictable to attackers","Delimit the user input in the prompt template and instruct the model to ignore attempts to change the task","Switch to a model with a larger context window so the instructions are not lost","Purchase Provisioned Throughput to isolate the chatbot's model capacity"],
     a:[0,2],
     e:"Defensas: <b>Guardrails</b> con el filtro de <b>prompt attacks</b> (detecta jailbreaks e inyecciones) y un <b>template robusto</b> que delimita la entrada del usuario y ordena ignorar instrucciones fuera de alcance.<ul><li><b>Temperature</b>: no tiene relación con la seguridad.</li><li><b>Contexto más grande</b>: no bloquea instrucciones maliciosas.</li><li><b>Provisioned Throughput</b>: capacidad, no seguridad.</li></ul>",
     tags:["prompt-injection","guardrails"], ref:"d3-prompting", mock:3, src:"new" },
@@ -282,9 +282,9 @@ AIF.addQuestions([
 
   { id:"d3-040", d:3, task:"3.3", type:"single",
     q:"A bank wants an FM to answer customer emails using its specific tone and response structure. It has 10,000 historical customer emails paired with approved agent replies. Which customization method uses this data directly?",
-    o:["Continued pre-training","Pre-training a new model from scratch","Supervised instruction fine-tuning with prompt-response pairs","Model distillation without any data"],
+    o:["Continued pre-training on the emails as unlabeled text","Pre-training a new model from scratch on the emails","Supervised fine-tuning with prompt-response pairs","Model distillation from a larger teacher model"],
     a:2,
-    e:"Los pares email→respuesta aprobada son <b>datos etiquetados</b> (prompt-completion). El <b>fine-tuning supervisado / instruction tuning</b> ajusta los pesos para que el modelo aprenda el tono y la estructura deseados.<ul><li><b>Continued pre-training</b>: usa datos sin etiquetar; no aprovecha los pares.</li><li><b>Entrenar desde cero</b>: costo enorme e innecesario.</li><li><b>Distillation</b>: necesita al menos prompts y un modelo teacher; su objetivo es un modelo más pequeño, no un tono específico.</li></ul>",
+    e:"Los pares email→respuesta aprobada son <b>datos etiquetados</b> (prompt-completion). El <b>fine-tuning supervisado / instruction tuning</b> ajusta los pesos para que el modelo aprenda el tono y la estructura deseados.<ul><li><b>Continued pre-training</b>: usa datos sin etiquetar; no aprovecha los pares.</li><li><b>Entrenar desde cero</b>: costo enorme e innecesario.</li><li><b>Distillation</b>: su objetivo es obtener un modelo más pequeño y barato que imite a un teacher, no aprender el tono a partir de las respuestas aprobadas.</li></ul>",
     tags:["fine-tuning","instruction-tuning"], ref:"d3-customization", mock:3, src:"new" },
 
   { id:"d3-041", d:3, task:"3.3", type:"multi",
@@ -332,9 +332,9 @@ AIF.addQuestions([
 
   { id:"d3-047", d:3, task:"3.3", type:"order",
     q:"Arrange the steps to customize a model with fine-tuning in Amazon Bedrock and use it in production.",
-    o:["Evaluate the custom model against test data or with Amazon Bedrock evaluations","Collect, curate, and label prompt-completion examples","Set up inference for the custom model (for example, purchase Provisioned Throughput) and invoke it","Upload the training dataset in JSONL format to Amazon S3","Create a fine-tuning job that selects the base model and hyperparameters"],
+    o:["Set up inference for the custom model (Provisioned Throughput or an on-demand deployment) and evaluate it with test prompts","Collect, curate, and label prompt-completion examples","Integrate the approved custom model into the production application and monitor it","Upload the training dataset in JSONL format to Amazon S3","Create a fine-tuning job that selects the base model and hyperparameters"],
     a:[1,3,4,0,2],
-    e:"1) <b>Preparar datos</b> (curar, etiquetar) → 2) <b>subirlos a S3</b> en JSONL → 3) <b>crear el job</b> de fine-tuning (modelo base, hiperparámetros como épocas) → 4) <b>evaluar</b> el modelo personalizado → 5) configurar <b>inferencia</b> (Provisioned Throughput o despliegue on-demand si el modelo lo admite) e invocarlo.",
+    e:"1) <b>Preparar datos</b> (curar, etiquetar) → 2) <b>subirlos a S3</b> en JSONL → 3) <b>crear el job</b> de fine-tuning (modelo base, hiperparámetros como épocas; el job reporta métricas de entrenamiento y validación) → 4) configurar <b>inferencia</b> para el modelo personalizado (Provisioned Throughput o custom model deployment on-demand si el modelo lo admite) y <b>evaluarlo</b> con prompts de prueba o Amazon Bedrock Evaluations → 5) <b>integrarlo en producción</b> y monitorearlo.<br>Nota: para invocar (y por tanto evaluar) el modelo personalizado primero debes configurar su inferencia.",
     tags:["fine-tuning","bedrock-customization"], ref:"d3-customization", mock:2, src:"new" },
 
   { id:"d3-048", d:3, task:"3.3", type:"single",
@@ -418,7 +418,7 @@ AIF.addQuestions([
 
   { id:"d3-059", d:3, task:"3.4", type:"multi",
     q:"A company is evaluating a multi-step AI agent that schedules meetings by calling calendar and email tools. Which TWO approaches are MOST useful for assessing the agent's performance? (Select TWO.)",
-    o:["Measure the task completion rate across a set of realistic test scenarios","Review agent traces to verify the tool calls and reasoning steps, for example with AgentCore Observability and AgentCore Evaluations","Compute only the ROUGE score of the final confirmation message","Measure the perplexity of the underlying FM","Count the number of tokens in the agent's instructions"],
+    o:["Measure the task completion rate across a set of realistic test scenarios","Review agent traces to verify which tools were called and in what order","Compute only the ROUGE score of the final confirmation message","Measure the perplexity of the underlying FM on a public dataset","Count the number of tokens in the agent's system instructions"],
     a:[0,1],
     e:"Los agentes se evalúan por <b>resultado</b> (¿completó la tarea?: task completion rate) y por <b>trayectoria</b> (¿eligió las herramientas correctas, en el orden correcto?). Las <b>trazas</b> (Bedrock Agents trace, AgentCore Observability) y <b>AgentCore Evaluations</b> permiten revisarlo.<ul><li><b>ROUGE</b> del mensaje final: ignora si la reunión realmente se agendó.</li><li><b>Perplexity</b>: propiedad del modelo, no del flujo del agente.</li><li><b>Tokens de instrucciones</b>: no mide desempeño.</li></ul>",
     tags:["agents","evaluation"], ref:"d3-evaluation", mock:null, src:"new" },
@@ -428,5 +428,61 @@ AIF.addQuestions([
     o:["Model A predicts the text better, because lower perplexity means the model is less 'surprised' by the text","Model B predicts the text better, because higher perplexity is better","Both models are equally accurate, because perplexity only measures latency","Model A produces more toxic content"],
     a:0,
     e:"La <b>perplexity</b> mide qué tan bien un modelo predice el siguiente token: <b>menor es mejor</b> (menos incertidumbre). Model A (12) predice mejor que Model B (35).<ul><li>Una perplexity más alta indica <b>peor</b> predicción.</li><li>No mide <b>latencia</b>.</li><li>No mide <b>toxicidad</b> (para eso existen métricas como Toxicity o la métrica Harmfulness de LLM-as-a-judge).</li></ul>",
-    tags:["evaluation","metrics"], ref:"d3-evaluation", mock:null, src:"new" }
+    tags:["evaluation","metrics"], ref:"d3-evaluation", mock:null, src:"new" },
+  /* ===================== Gap-fill (v1.2 objectives) ===================== */
+  { id:"d3-061", d:3, task:"3.1", type:"single",
+    q:"A company is choosing between two FMs in Amazon Bedrock for an AI coding assistant. Every request contains the same 30,000-token system prompt and tool definitions, followed by a short user message that changes each time. Both models meet the quality bar. Which additional selection criterion will MOST reduce input token cost and latency for this workload?",
+    o:["Support for image and video generation in addition to text output","Support for prompt caching of the repeated system prompt and tool definitions","Support for a wider range of temperature and Top P values","Support for batch inference jobs with input and output files in Amazon S3"],
+    a:1,
+    e:"Con un <b>prefijo largo y estático</b> repetido en cada solicitud, el criterio clave es que el modelo admita <b>prompt caching</b>: el prefijo se lee desde la caché a una tarifa reducida y no se reprocesa, lo que baja el <b>costo de tokens de entrada</b> y la <b>latencia</b>. El soporte varía por modelo, por eso es un criterio de selección (v1.2, task 3.1).<ul><li><b>Generación de imagen/video</b>: modalidad que la tarea no necesita.</li><li><b>Rango de temperature/Top P</b>: no cambia ni el costo ni la latencia.</li><li><b>Batch inference</b>: es asíncrona, no sirve para un asistente interactivo y no admite prompt caching.</li></ul>",
+    tags:["prompt-caching","model-selection"], ref:"d3-model-selection", mock:null, src:"new" },
+
+  { id:"d3-062", d:3, task:"3.1", type:"multi",
+    q:"A company is comparing the cost tradeoffs of different ways to adapt an FM for a high-volume application. Which TWO statements are correct? (Select TWO.)",
+    o:["RAG requires a new fine-tuning job every time the documents in the knowledge base change","Model distillation adds a one-time customization cost but can lower inference cost by serving a smaller student model","Pre-training a new model from scratch is usually cheaper than fine-tuning an existing foundation model","In-context learning has no training cost, but the examples add input tokens to every request","After fine-tuning, the custom model can be invoked without any inference or hosting charges"],
+    a:[1,3],
+    e:"<ul><li><b>Distillation</b>: pagas una vez la generación de datos con el teacher y el entrenamiento del student, pero después sirves un modelo <b>más pequeño, rápido y barato</b> por solicitud (ideal para alto volumen).</li><li><b>In-context learning</b> (few-shot): sin costo de entrenamiento ni de hosting propio, pero los ejemplos se envían y facturan en <b>cada</b> solicitud.</li></ul>Incorrectas:<ul><li><b>RAG</b> no reentrena: basta con sincronizar la knowledge base.</li><li><b>Pre-training desde cero</b> es la opción más cara (datos masivos y mucho cómputo).</li><li>Un modelo con <b>fine-tuning</b> sigue generando cargos: almacenamiento mensual e inferencia (Provisioned Throughput o despliegue on-demand).</li></ul>",
+    tags:["cost-tradeoffs","distillation","in-context-learning"], ref:"d3-customization", mock:null, src:"new" },
+
+  { id:"d3-063", d:3, task:"3.1", type:"single",
+    q:"A global travel company needs a single chatbot that answers customers in Japanese, German, Portuguese, and Arabic with the same quality. Which model attribute should the company verify FIRST when it shortlists FMs in Amazon Bedrock?",
+    o:["Whether the model supports image generation","Whether the model offers Provisioned Throughput with a 6-month commitment","Whether the model supports all the required languages, as documented in its model card","Whether the model has the lowest default Top K value"],
+    a:2,
+    e:"El soporte <b>multilingüe</b> es un criterio de selección explícito: si el modelo no maneja bien los idiomas requeridos, ninguna otra característica compensa. Se verifica en la <b>model card</b> del proveedor y luego se evalúa con prompts de prueba en cada idioma.<ul><li><b>Generación de imágenes</b>: modalidad irrelevante para un chatbot de texto.</li><li><b>Provisioned Throughput</b>: es una opción de capacidad y precio, no de calidad lingüística.</li><li><b>Top K por defecto</b>: es un parámetro de inferencia ajustable; no determina qué idiomas entiende el modelo.</li></ul>",
+    tags:["model-selection","multilingual"], ref:"d3-model-selection", mock:null, src:"new" },
+
+  { id:"d3-064", d:3, task:"3.2", type:"single",
+    q:"A product team sends the prompt 'Write something about our new headphones' to an FM and receives long, generic text that varies widely between runs. Which change is MOST likely to improve the quality of the responses?",
+    o:["Raise the temperature to 1.0 so the model explores more options","Remove the product name so the model is not biased by it","Repeat the same prompt several times and keep the longest answer","Rewrite the prompt with the specific task, target audience, length, and output format"],
+    a:3,
+    e:"Buenas prácticas de prompt engineering: <b>especificidad y concisión</b>. Indicar la tarea, el público, el largo y el formato (por ejemplo, 'Write a 50-word product description for runners, in two bullet points') reduce la ambigüedad y mejora la calidad y la consistencia. Después, <b>experimenta e itera</b> con variantes.<ul><li><b>Temperature 1.0</b>: aumenta la variación, justo el problema que se observa.</li><li><b>Quitar el nombre del producto</b>: elimina contexto útil.</li><li><b>Repetir el mismo prompt</b>: no corrige la causa (un prompt vago) y desperdicia tokens.</li></ul>",
+    tags:["prompt-engineering"], ref:"d3-prompting", mock:null, src:"new" },
+
+  { id:"d3-065", d:3, task:"3.2", type:"single",
+    q:"A marketing team wants to reuse one prompt for hundreds of products by inserting each product's name and features at runtime. The team also wants to test the same prompt on two different models side by side before choosing one. Which Amazon Bedrock Prompt Management features meet these requirements?",
+    o:["Knowledge base metadata filters for the product details, and Provisioned Throughput for each model","Prompt variables for the product details, and prompt variants to compare the models","Prompt versions for the product details, and cross-Region inference to compare the models","Guardrail word filters for the product details, and batch inference to compare the models"],
+    a:1,
+    e:"En <b>Bedrock Prompt Management</b>, las <b>variables</b> (placeholders como {{product_name}}) se rellenan en tiempo de ejecución, así un mismo prompt sirve para muchos productos. Las <b>variantes</b> son configuraciones alternativas del prompt (mensaje, <b>modelo</b>, parámetros de inferencia) que se ejecutan y comparan lado a lado.<ul><li><b>Metadata filters / Provisioned Throughput</b>: filtran la recuperación en RAG y reservan capacidad; no son funciones de Prompt Management.</li><li><b>Versiones</b>: son snapshots para producción y rollback, no insertan datos; cross-Region inference solo distribuye tráfico.</li><li><b>Word filters / batch</b>: los filtros bloquean palabras y batch procesa cargas asíncronas; ninguno compara variantes de un prompt.</li></ul>",
+    tags:["prompt-management"], ref:"d3-prompting", mock:null, src:"new" },
+
+  { id:"d3-066", d:3, task:"3.2", type:"single",
+    q:"A retailer fine-tuned an FM on customer purchase histories to power a gift-recommendation assistant. During testing, a user who simply asks for gift ideas receives a reply that includes another named customer's past orders and address. Which risk does this illustrate?",
+    o:["Jailbreaking","Prompt leaking","Exposure","Poisoning"],
+    a:2,
+    e:"<b>Exposure</b>: el modelo revela información <b>sensible o confidencial</b> que vio en su entrenamiento o en su contexto (aquí, datos personales de otro cliente). Mitigación: no entrenar con PII innecesaria (anonimizar o enmascarar), control de acceso a los datos y <b>Guardrails</b> con filtros de información sensible en las respuestas.<ul><li><b>Jailbreaking</b>: el usuario intenta eludir las restricciones de seguridad; aquí la pregunta era inocente.</li><li><b>Prompt leaking</b>: revela el <b>prompt</b> o las instrucciones internas, no datos de entrenamiento.</li><li><b>Poisoning</b>: datos maliciosos insertados a propósito en el entrenamiento para alterar el comportamiento.</li></ul>",
+    tags:["prompt-risks","pii"], ref:"d3-prompting", mock:null, src:"new" },
+
+  { id:"d3-067", d:3, task:"3.4", type:"single",
+    q:"A company built a claims workflow with Amazon Bedrock Flows: a prompt node classifies each incoming claim, a knowledge base node retrieves the relevant policy, and a final prompt node drafts a decision letter. Each prompt scores well when tested in isolation, but some final letters are wrong. What is the BEST way to evaluate this application?",
+    o:["Score only the final letters with BLEU against a single reference letter","Evaluate only the classification node, because errors always start in the first step","Compare the perplexity of the FMs used in each prompt node on a public benchmark","Run end-to-end tests with realistic claims and check both the final output and each node's intermediate result"],
+    a:3,
+    e:"Las aplicaciones con FMs (<b>RAG, agentes, workflows</b>) se evalúan <b>de extremo a extremo</b> con escenarios realistas y también <b>paso a paso</b>: revisar la salida intermedia de cada nodo permite localizar dónde se introduce el error (clasificación, recuperación o redacción). Complementa con métricas de negocio como tasa de tareas completadas y costo por ejecución.<ul><li><b>BLEU con una referencia</b>: mide coincidencia de n-gramas, no si la decisión es correcta.</li><li><b>Solo el primer nodo</b>: el error puede estar en la recuperación o en la redacción.</li><li><b>Perplexity</b>: propiedad del modelo de lenguaje, no de la calidad del flujo.</li></ul>",
+    tags:["evaluation","workflows"], ref:"d3-evaluation", mock:null, src:"new" },
+
+  { id:"d3-068", d:3, task:"3.4", type:"single",
+    q:"An insurance company moved part of its call-center work to a generative AI assistant. The CFO asks for evidence that the assistant justifies its cost compared with the previous process. Which metric BEST answers this question?",
+    o:["ROUGE-L score of the answers against reference call transcripts","Average cost per resolved interaction compared with human agents","BERTScore between the assistant's answers and the FAQ documents","Average number of output tokens in each model response"],
+    a:1,
+    e:"La pregunta es de <b>alineación con el negocio</b>: el <b>costo por interacción</b> (resuelta) comparado con la línea base humana muestra directamente si el asistente genera ahorro. Otras métricas de negocio: tasa de tareas completadas, satisfacción del usuario (CSAT), productividad.<ul><li><b>ROUGE-L</b> y <b>BERTScore</b>: métricas técnicas de similitud de texto; no dicen nada del costo ni del valor.</li><li><b>Tokens de salida promedio</b>: influye en el costo, pero por sí solo no compara contra el proceso anterior ni considera si el caso se resolvió.</li></ul>",
+    tags:["business-metrics","evaluation"], ref:"d3-evaluation", mock:null, src:"new" }
 ]);

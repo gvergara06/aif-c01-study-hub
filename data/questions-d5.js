@@ -25,7 +25,7 @@ AIF.addQuestions([
   q:"An application runs in private subnets of a VPC that has no internet access. It must call Amazon Bedrock, and security policy forbids traffic to Bedrock from traversing the public internet. Which solution meets these requirements?",
   o:["Create an interface VPC endpoint (AWS PrivateLink) for Amazon Bedrock and route the application's requests through it","Add a NAT gateway so that the private subnets can reach the Bedrock public endpoint","Attach an internet gateway to the VPC and restrict access with security groups","Create an Amazon S3 gateway endpoint in the VPC"],
   a:0,
-  e:"Un <b>interface VPC endpoint</b> impulsado por <b>AWS PrivateLink</b> permite acceder a Bedrock de forma privada: el tráfico se queda en la red de AWS. Se puede restringir con políticas de endpoint y security groups.<ul><li><b>NAT gateway</b> e <b>internet gateway</b> sacan el tráfico hacia endpoints públicos por internet.</li><li>El <b>S3 gateway endpoint</b> solo sirve para Amazon S3 (y DynamoDB), no para Bedrock.</li></ul>",
+  e:"Un <b>interface VPC endpoint</b> impulsado por <b>AWS PrivateLink</b> permite acceder a Bedrock de forma privada: el tráfico se queda en la red de AWS. Se puede restringir con políticas de endpoint y security groups.<ul><li><b>NAT gateway</b> e <b>internet gateway</b> sacan el tráfico hacia endpoints públicos por internet.</li><li>Un <b>S3 gateway endpoint</b> solo da acceso privado a Amazon S3 (los gateway endpoints existen únicamente para S3 y DynamoDB), no a Bedrock.</li></ul>",
   tags:["privatelink","vpc"], ref:"d5-security", mock:2, src:"new" },
 
 { id:"d5-005", d:5, task:"5.1", type:"single",
@@ -44,7 +44,7 @@ AIF.addQuestions([
 
 { id:"d5-007", d:5, task:"5.1", type:"single",
   q:"Auditors ask a company to show which datasets, licenses, and transformation steps were used to produce the data that fine-tuned its model. Which practice BEST addresses this request?",
-  o:["Maintain data lineage and catalog the datasets (for example, in the AWS Glue Data Catalog), and record data sources in Amazon SageMaker Model Cards","Store all data in S3 Intelligent-Tiering","Increase the model's temperature to reduce memorization","Purchase Provisioned Throughput for the custom model"],
+  o:["Maintain data lineage and catalog the datasets (for example, in the AWS Glue Data Catalog), and record data sources in Amazon SageMaker Model Cards","Store all training data in S3 Intelligent-Tiering so that older versions remain available at a lower cost","Increase the model's temperature so that it memorizes less of the training data","Purchase Provisioned Throughput for the custom model to guarantee consistent capacity during audits"],
   a:0,
   e:"<b>Citar fuentes y documentar el origen de los datos</b>: <b>data lineage</b> (de dónde vienen y qué transformaciones sufrieron), <b>catalogación</b> (AWS Glue Data Catalog organiza y documenta datasets) y <b>Model Cards</b> (fuentes, licencias, sesgos conocidos). Aporta transparencia, trazabilidad y accountability.<ul><li>Intelligent-Tiering optimiza costo de almacenamiento.</li><li>Temperatura y Provisioned Throughput no documentan nada.</li></ul>",
   tags:["data-lineage","model-cards"], ref:"d5-security", mock:null, src:"new" },
@@ -82,12 +82,12 @@ AIF.addQuestions([
   q:"A generative AI application uses AWS Lambda functions and container images stored in Amazon ECR. The security team needs continuous, automated scanning of these resources for known software vulnerabilities (CVEs) as part of vulnerability management. Which service should the team use?",
   o:["Amazon Macie","Amazon Inspector","AWS Artifact","AWS Config"],
   a:1,
-  e:"<b>Amazon Inspector</b> escanea de forma automática y continua <b>instancias EC2, imágenes de contenedor en ECR y funciones Lambda</b> en busca de vulnerabilidades de software (CVE) y, en EC2, exposición de red no intencionada; asigna un puntaje de riesgo e integra con Security Hub y EventBridge.<ul><li><b>Macie</b>: PII en S3.</li><li><b>Artifact</b>: reportes de cumplimiento de AWS.</li><li><b>Config</b>: configuración de recursos, no CVE en paquetes.</li></ul>",
+  e:"<b>Amazon Inspector</b> escanea de forma automática y continua <b>instancias EC2, imágenes de contenedor en ECR y funciones Lambda</b> en busca de vulnerabilidades de software (CVE) y, en EC2, exposición de red no intencionada; asigna un puntaje de riesgo y envía hallazgos a EventBridge.<ul><li><b>Macie</b>: PII en S3.</li><li><b>Artifact</b>: reportes de cumplimiento de AWS.</li><li><b>Config</b>: configuración de recursos, no CVE en paquetes.</li></ul>",
   tags:["inspector","vulnerability-management"], ref:"d5-genai-security", mock:null, src:"new" },
 
 { id:"d5-013", d:5, task:"5.1", type:"single",
   q:"A legal-research assistant built on a foundation model sometimes invents case citations that do not exist. Which solution BEST reduces these hallucinations?",
-  o:["Increase the temperature to 1.0 so that the model explores more answers","Increase the maximum output tokens","Remove the system prompt to give the model more freedom","Ground responses with RAG over a curated case-law knowledge base and apply a contextual grounding check to block ungrounded answers"],
+  o:["Increase the temperature to 1.0 so that the model explores a wider range of possible answers","Increase the maximum output tokens so that the model can include more supporting detail","Remove the system prompt so that the model is not constrained by restrictive instructions","Ground responses with RAG over a curated case-law knowledge base and apply a contextual grounding check to block ungrounded answers"],
   a:3,
   e:"Técnicas de <b>grounding</b> y detección de alucinaciones: <b>RAG</b> sobre fuentes curadas, <b>validación de salida</b> (contextual grounding check, Automated Reasoning checks, revisión humana) y <b>puntajes de confianza</b> (bloquear o escalar respuestas con baja confianza).<ul><li>Una temperatura alta aumenta la aleatoriedad y las alucinaciones.</li><li>Más tokens no mejora la veracidad.</li><li>Quitar el prompt de sistema elimina instrucciones útiles (p. ej., 'responde solo con base en el contexto').</li></ul>",
   tags:["hallucinations","rag","guardrails"], ref:"d5-genai-security", mock:3, src:"new" },
@@ -115,7 +115,7 @@ AIF.addQuestions([
 
 { id:"d5-017", d:5, task:"5.1", type:"single",
   q:"An Amazon Bedrock agent uses a Lambda function in its action group to call a third-party shipping API that requires an API key. Which approach is the MOST secure way to manage the key?",
-  o:["Hard-code the API key in the Lambda function code","Include the API key in the agent's instructions so that the model can pass it to the tool","Store the API key in an Amazon S3 bucket with public read access","Store the API key in AWS Secrets Manager with rotation enabled and grant the Lambda execution role permission to retrieve it"],
+  o:["Hard-code the API key in the Lambda function code and restrict access to the code repository","Include the API key in the agent's instructions so that the model can pass it to the tool","Store the API key in an Amazon S3 bucket with public read access","Store the API key in AWS Secrets Manager with rotation enabled and grant the Lambda execution role permission to retrieve it"],
   a:3,
   e:"<b>AWS Secrets Manager</b> almacena secretos cifrados (con KMS), permite <b>rotación</b> y control de acceso por IAM; la función Lambda lo lee en tiempo de ejecución con su rol.<ul><li>Hard-codear el secreto lo expone en el código y repositorios.</li><li>Ponerlo en las instrucciones del agente permite que se filtre por prompt leaking.</li><li>Un bucket público es una exposición directa.</li></ul>",
   tags:["secrets-manager","iam"], ref:"d5-security", mock:null, src:"new" },
@@ -158,9 +158,9 @@ AIF.addQuestions([
 
 { id:"d5-023", d:5, task:"5.2", type:"single",
   q:"A company is building its own customer-support application that calls a base foundation model in Amazon Bedrock through the API and adds company documents with RAG. The model itself is not modified. Under the AWS Generative AI Security Scoping Matrix, which scope applies?",
-  o:["Scope 1: Consumer app","Scope 2: Enterprise app","Scope 3: Pre-trained models","Scope 5: Self-trained models"],
+  o:["Scope 1: Consumer app","Scope 2: Enterprise app","Scope 3: Pre-trained models","Scope 4: Fine-tuned models"],
   a:2,
-  e:"<b>Generative AI Security Scoping Matrix</b> (de menor a mayor propiedad/responsabilidad): <b>1 Consumer app</b> (servicio público de GenAI), <b>2 Enterprise app</b> (SaaS con funciones GenAI, p. ej., Amazon Q Developer), <b>3 Pre-trained models</b> (tu app sobre un modelo base, p. ej., Bedrock), <b>4 Fine-tuned models</b> (ajustas el modelo con tus datos), <b>5 Self-trained models</b> (entrenas desde cero, p. ej., SageMaker AI).<br>Construir tu propia app con un modelo base de Bedrock + RAG (sin modificar el modelo) es <b>Scope 3</b>.",
+  e:"<b>Generative AI Security Scoping Matrix</b> (de menor a mayor propiedad/responsabilidad): <b>1 Consumer app</b> (servicio público de GenAI), <b>2 Enterprise app</b> (SaaS con funciones GenAI, p. ej., Amazon Q Developer), <b>3 Pre-trained models</b> (tu app sobre un modelo base, p. ej., Bedrock), <b>4 Fine-tuned models</b> (ajustas el modelo con tus datos), <b>5 Self-trained models</b> (entrenas desde cero, p. ej., SageMaker AI).<br>Construir tu propia app con un modelo base de Bedrock + RAG (sin modificar el modelo) es <b>Scope 3</b>; AWS usa justamente un chatbot de soporte con RAG sobre Bedrock como ejemplo de este scope.<ul><li><b>Scope 1/2</b>: consumes una app de terceros (pública o SaaS empresarial); aquí la app es tuya.</li><li><b>Scope 4</b>: requiere modificar el modelo con fine-tuning. RAG agrega contexto en tiempo de inferencia y <b>no</b> cambia los pesos, así que no sube al Scope 4.</li></ul>",
   tags:["scoping-matrix","governance"], ref:"d5-governance", mock:3, src:"new" },
 
 { id:"d5-024", d:5, task:"5.2", type:"order",
@@ -179,7 +179,7 @@ AIF.addQuestions([
 
 { id:"d5-026", d:5, task:"5.2", type:"single",
   q:"A company is launching several generative AI applications and wants a governance process that aligns with AWS best practices. Which approach should it adopt?",
-  o:["Let each development team decide independently how to manage AI risks","Establish a cross-functional AI governance committee with defined policies, a regular review cadence that combines technical, legal, and responsible AI reviews, and mandatory team training","Review the models only after a customer complaint or an incident","Rely only on the foundation model provider's acceptable use policy"],
+  o:["Let each development team independently decide how to identify and manage the AI risks of its own application","Establish a cross-functional AI governance committee with defined policies, a regular review cadence that combines technical, legal, and responsible AI reviews, and mandatory team training","Review the models only after a customer complaint or a production incident is reported","Rely only on the foundation model provider's acceptable use policy and published model documentation"],
   a:1,
   e:"Protocolos de gobernanza: <b>comité de gobernanza</b> multidisciplinario (legal, cumplimiento, privacidad, expertos), <b>políticas</b> (manejo de datos, validación de salidas, supervisión humana, PI, sesgo), <b>cadencia de revisión</b> definida (mensual/trimestral) con revisiones técnicas y no técnicas, <b>estándares de transparencia</b> y <b>capacitación</b> del equipo.<ul><li>Decisiones aisladas por equipo generan inconsistencia.</li><li>Revisar solo tras incidentes es reactivo.</li><li>La política del proveedor no cubre tus riesgos y obligaciones.</li></ul>",
   tags:["governance","review-cadence"], ref:"d5-governance", mock:3, src:"new" },
@@ -200,15 +200,64 @@ AIF.addQuestions([
 
 { id:"d5-029", d:5, task:"5.2", type:"single",
   q:"A healthcare startup learns that Amazon Bedrock is a HIPAA eligible service. Which statement about the startup's compliance is correct?",
-  o:["The startup's application automatically becomes HIPAA compliant because it runs on Amazon Bedrock","HIPAA requirements do not apply to generative AI applications","AWS is responsible for the HIPAA compliance of all customer applications","The startup is still responsible for configuring its application and controls to meet HIPAA obligations, and it can accept the AWS Business Associate Addendum (BAA) through AWS Artifact"],
+  o:["The application automatically becomes HIPAA compliant because it runs on a HIPAA eligible service","HIPAA requirements do not apply to generative AI applications that only summarize clinical notes","AWS is responsible for the HIPAA compliance of all customer applications that run on eligible services","The startup remains responsible for meeting its HIPAA obligations and can accept the AWS BAA in AWS Artifact"],
   a:3,
   e:"Las certificaciones y la elegibilidad de AWS cubren la parte de AWS (seguridad DE la nube). El cliente sigue siendo responsable de que <b>su</b> aplicación cumpla (controles de acceso, cifrado, logging, manejo de PHI). El <b>BAA</b> se revisa y acepta en <b>AWS Artifact Agreements</b>.<ul><li>Ejecutar sobre un servicio elegible no vuelve compatible automáticamente la app.</li><li>HIPAA aplica a cualquier sistema que maneje datos de salud protegidos, sea o no IA.</li><li>AWS no asume el cumplimiento de las aplicaciones del cliente.</li></ul>",
   tags:["compliance","shared-responsibility","artifact"], ref:"d5-governance", mock:2, src:"new" },
 
 { id:"d5-030", d:5, task:"5.2", type:"order",
   q:"A data governance policy describes the data lifecycle for an ML platform. Arrange the stages in the correct order.",
-  o:["Storage","Archival","Collection","Consumption","Processing"],
-  a:[2,4,0,3,1],
-  e:"Ciclo de vida de los datos: <b>recolección → procesamiento → almacenamiento → consumo → archivado</b>. La gobernanza de datos además define <b>logging</b> (entradas, salidas, métricas, eventos), <b>residencia</b>, <b>monitoreo</b> (calidad, anomalías, drift), análisis y <b>retención</b> (requisitos regulatorios, datos históricos para reentrenar, costo).",
-  tags:["data-governance"], ref:"d5-governance", mock:null, src:"new" }
+  o:["Archival","Collection","Consumption","Processing"],
+  a:[1,3,2,0],
+  e:"Ciclo de vida de los datos (material de AWS): <b>recolección → procesamiento → almacenamiento → consumo → archivado</b>. Aquí se omitió 'almacenamiento' porque es transversal (los datos crudos también se almacenan antes de procesarse), así que el orden pedido es recolección → procesamiento → consumo → archivado. La gobernanza de datos además define <b>logging</b> (entradas, salidas, métricas, eventos), <b>residencia</b>, <b>monitoreo</b> (calidad, anomalías, drift), análisis y <b>retención</b> (requisitos regulatorios, datos históricos para reentrenar, costo).",
+  tags:["data-governance"], ref:"d5-governance", mock:null, src:"new" },
+
+{ id:"d5-031", d:5, task:"5.1", type:"single",
+  q:"A company hosts an AI agent on Amazon Bedrock AgentCore Runtime. Only employees who sign in through the corporate identity provider may invoke the agent, and the agent must call Google Calendar on each employee's behalf without OAuth tokens being hard-coded in the agent code. Which solution meets these requirements with the LEAST custom development?",
+  o:["Store the OAuth tokens in the agent's system prompt and rotate them manually","Use Policy in AgentCore to store each user's OAuth tokens and attach them to tool calls","Use Amazon Bedrock AgentCore Identity with the corporate IdP and an OAuth credential provider","Use Amazon Bedrock AgentCore Memory to persist each user's OAuth tokens across sessions"],
+  a:2,
+  e:"<b>AgentCore Identity</b> es el servicio de identidad y gestión de credenciales para agentes: <b>autenticación de entrada</b> (inbound, p. ej., un JWT authorizer con tu IdP corporativo) y <b>autenticación de salida</b> (outbound) con <b>credential providers</b> OAuth o API keys guardados en un almacén seguro de tokens, para que el agente actúe en nombre del usuario sin secretos en el código.<ul><li>Poner tokens en el prompt los expone a prompt leaking.</li><li><b>Policy in AgentCore</b> autoriza o deniega llamadas a herramientas con reglas deterministas; no almacena credenciales.</li><li><b>Memory</b> guarda contexto conversacional, no credenciales.</li></ul>",
+  tags:["agentcore","identity"], ref:"d5-genai-security", mock:null, src:"new" },
+
+{ id:"d5-032", d:5, task:"5.1", type:"multi",
+  q:"A security architect is reviewing Policy in Amazon Bedrock AgentCore before agents are allowed to use production tools. Which statements about Policy in AgentCore are correct? (Select TWO.)",
+  o:["Policies are enforced at AgentCore Gateway, outside the agent's code, and each tool call is evaluated before it runs","Policies are probabilistic instructions that the model can choose to follow, like a system prompt","Policies are expressed in Cedar and can also be authored in natural language","Policy in AgentCore replaces the need for IAM permissions in the AWS account","Policy in AgentCore filters toxic language in the model's final responses"],
+  a:[0,2],
+  e:"<b>Policy in AgentCore</b>: motores de políticas asociados a <b>AgentCore Gateway</b> que interceptan cada solicitud del agente hacia una herramienta y la evalúan <b>antes</b> de permitirla, fuera del código del agente (<b>control determinista</b>, resistente a la manipulación del prompt). Las políticas se escriben en <b>Cedar</b> o en lenguaje natural, que se traduce a Cedar y se valida; las decisiones quedan registradas para auditoría.<ul><li>No es probabilística: esa es justamente la diferencia con una instrucción en el prompt.</li><li>No reemplaza IAM; ambos controles se complementan.</li><li>El filtrado de toxicidad en respuestas es tarea de Bedrock Guardrails (content filters).</li></ul>",
+  tags:["agentcore","policy"], ref:"d5-genai-security", mock:null, src:"new" },
+
+{ id:"d5-033", d:5, task:"5.1", type:"single",
+  q:"A company stores approved fine-tuning datasets in Amazon S3. The ML governance team must be able to prove that an approved dataset was not altered after approval and must be able to recover a previous version if a file is accidentally overwritten. Which solution BEST supports these data integrity requirements?",
+  o:["Run Amazon Macie sensitive data discovery jobs on the bucket every day and review the findings","Enable S3 Versioning and S3 Object Lock, and restrict write access with least-privilege IAM","Enable Amazon Inspector continuous scanning for the bucket and its objects","Move the datasets to S3 Intelligent-Tiering and encrypt them with SSE-S3"],
+  a:1,
+  e:"<b>Integridad de datos</b> (secure data engineering): <b>S3 Versioning</b> conserva versiones anteriores y permite recuperarlas; <b>S3 Object Lock</b> (modelo WORM) impide modificar o borrar las versiones aprobadas durante el período de retención; el <b>mínimo privilegio</b> limita quién puede escribir. Junto con el linaje y los audit trails, prueban que el dataset no cambió.<ul><li><b>Macie</b> descubre PII; no protege contra modificaciones.</li><li><b>Inspector</b> escanea vulnerabilidades de software en EC2, ECR y Lambda, no objetos de S3.</li><li><b>Intelligent-Tiering</b> optimiza costo y <b>SSE-S3</b> cifra en reposo, pero ninguno impide que alguien con permisos sobrescriba el archivo ni permite recuperar la versión anterior.</li></ul>",
+  tags:["secure-data-eng","data-integrity"], ref:"d5-security", mock:null, src:"new" },
+
+{ id:"d5-034", d:5, task:"5.1", type:"single",
+  q:"An internal assistant built with Amazon Bedrock Knowledge Bases indexes HR documents. During testing, an employee asked a question and received another employee's salary in the answer. Which approach BEST prevents this data leakage?",
+  o:["Increase the model temperature so that responses are less likely to repeat source text exactly","Encrypt the vector store with an AWS KMS customer managed key","Enable AWS CloudTrail to record every call to the knowledge base","Filter retrieval by user-permission metadata and mask sensitive data in responses with Guardrails"],
+  a:3,
+  e:"La <b>prevención de fuga de datos</b> en RAG combina: <b>control de acceso a nivel de documento</b> (filtros de metadatos en la recuperación de Knowledge Bases según los permisos del usuario, para que el modelo nunca reciba documentos que el usuario no puede ver) y <b>filtrado de salidas</b> (Guardrails sensitive information filters para bloquear o enmascarar PII o patrones como salarios con regex).<ul><li>La temperatura cambia la aleatoriedad, no qué datos se recuperan.</li><li>KMS protege los datos en reposo, pero la aplicación autorizada los descifra igual y los entregaría al usuario.</li><li>CloudTrail registra llamadas a la API (detección y auditoría), no previene la fuga.</li></ul>",
+  tags:["data-leakage","rag","guardrails"], ref:"d5-genai-security", mock:null, src:"new" },
+
+{ id:"d5-035", d:5, task:"5.1", type:"single",
+  q:"An AI agent converts natural-language requests into SQL statements and runs them against a production database. The security team is worried that a manipulated prompt could make the agent generate a statement that deletes data. Which control BEST implements output validation for this risk?",
+  o:["Validate each generated statement against a read-only allowlist and run it with a read-only database role","Add the instruction 'only generate safe, read-only SQL' to the agent's system prompt","Increase the maximum number of output tokens so that the model can explain its SQL","Enable Amazon Bedrock model invocation logging to record every generated statement"],
+  a:0,
+  e:"<b>Validación de salidas</b>: tratar la salida del modelo como entrada no confiable y verificarla <b>fuera del modelo</b> antes de ejecutar acciones (allowlist de operaciones, validación de formato/esquema) y limitar el daño posible con <b>mínimo privilegio</b> (rol de solo lectura). Es la mitigación de 'improper output handling' y 'excessive agency' (OWASP Top 10 para LLM).<ul><li>Una instrucción en el prompt es probabilística y se puede evadir con prompt injection.</li><li>Más tokens no valida nada.</li><li>El logging deja un registro para auditar, pero no impide la ejecución.</li></ul>",
+  tags:["output-validation","prompt-injection"], ref:"d5-genai-security", mock:null, src:"new" },
+
+{ id:"d5-036", d:5, task:"5.1", type:"single",
+  q:"A compliance officer must investigate exactly what a user typed into a generative AI application last week and what the Amazon Bedrock model replied. Model invocation logging was enabled when the application was launched. Where can the officer find this information?",
+  o:["In AWS Config configuration history for the Amazon Bedrock resources","In the Amazon Bedrock model invocation logs delivered to Amazon CloudWatch Logs or Amazon S3","In Amazon Inspector findings for the application","In AWS Trusted Advisor security checks for the account"],
+  a:1,
+  e:"El <b>model invocation logging</b> de Bedrock guarda el <b>contenido</b> de cada invocación (prompt, respuesta y metadatos como el uso de tokens) en <b>CloudWatch Logs y/o S3</b>: es el audit trail de las interacciones con la IA. Debe habilitarse antes (está desactivado por defecto).<ul><li><b>AWS Config</b> registra la configuración de recursos, no conversaciones.</li><li><b>Inspector</b> reporta vulnerabilidades de software.</li><li><b>Trusted Advisor</b> da recomendaciones de buenas prácticas.</li></ul>Recuerda: <b>CloudTrail</b> responde 'quién llamó a qué API y cuándo'; el contenido completo del prompt y de la respuesta está en los invocation logs.",
+  tags:["logging","audit"], ref:"d5-genai-security", mock:null, src:"new" },
+
+{ id:"d5-037", d:5, task:"5.1", type:"single",
+  q:"An insurance claims chatbot uses RAG with Amazon Bedrock and a guardrail with a contextual grounding check. The product owner wants answers that the check scores as poorly grounded to be withheld from customers and routed to a human claims agent instead. Which approach meets this requirement?",
+  o:["Raise the model temperature for low-scoring answers so that the model generates a different response","Use word filters to block uncertain words such as 'maybe' and 'possibly'","Set a grounding threshold and have the application escalate to a human agent whenever the guardrail intervenes","Show every answer to the customer and record the grounding scores in AWS CloudTrail for later review"],
+  a:2,
+  e:"<b>Confidence scoring</b> para detectar alucinaciones: el contextual grounding check calcula puntajes de <b>grounding</b> y <b>relevance</b>; si quedan bajo el <b>umbral</b> configurado, el guardrail interviene (bloquea la respuesta) y la aplicación puede detectar esa intervención y <b>escalar a un humano</b> (human-in-the-loop) en lugar de mostrar una respuesta no fundamentada.<ul><li>Subir la temperatura aumenta la aleatoriedad y las alucinaciones.</li><li>Los word filters bloquean palabras exactas; no miden la fundamentación.</li><li>Mostrar todas las respuestas incumple el requisito, y CloudTrail registra llamadas a API, no puntajes de grounding.</li></ul>",
+  tags:["hallucinations","confidence-scoring","guardrails"], ref:"d5-genai-security", mock:null, src:"new" }
 ]);

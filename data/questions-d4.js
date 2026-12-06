@@ -9,9 +9,9 @@ AIF.addQuestions([
 
 { id:"d4-002", d:4, task:"4.1", type:"single",
   q:"A company uses an Amazon Bedrock model to summarize call-center transcripts. The summaries must keep the business context but must replace customer names and phone numbers with placeholders. Which solution meets these requirements with the LEAST operational overhead?",
-  o:["Run Amazon Macie on the generated summaries","Configure a sensitive information filter in Amazon Bedrock Guardrails with the Mask action for the relevant PII types","Use Amazon Rekognition content moderation on the transcripts","Encrypt the summaries with an AWS KMS customer managed key"],
+  o:["Run Amazon Macie sensitive data discovery jobs on the summaries after they are stored in Amazon S3","Configure a sensitive information filter in Amazon Bedrock Guardrails with the Mask action for the relevant PII types","Use Amazon Rekognition content moderation to detect personal data in the transcripts","Encrypt the summaries with an AWS KMS customer managed key before storing them"],
   a:1,
-  e:"Los <b>sensitive information filters</b> de Guardrails detectan PII (tipos estándar o regex propios) en entradas y respuestas y permiten <b>Block</b> o <b>Mask</b> (reemplazar por un marcador como {NAME}), justo lo que se pide sin código extra.<ul><li><b>Macie</b>: descubre PII en buckets de S3; no enmascara la salida de un modelo en tiempo real.</li><li><b>Rekognition</b>: analiza imágenes/video, no texto de transcripciones.</li><li><b>KMS</b>: cifra los datos, pero no oculta la PII a quien lee el resumen.</li></ul>",
+  e:"Los <b>sensitive information filters</b> de Guardrails detectan PII (tipos estándar o regex propios) en entradas y respuestas y permiten <b>Block</b> o <b>Mask</b> (reemplazar por un marcador como {NAME}), justo lo que se pide sin código extra.<ul><li><b>Macie</b>: descubre y reporta PII en buckets de S3 (hallazgos); no reemplaza la PII por marcadores en la salida del modelo.</li><li><b>Rekognition</b>: analiza imágenes/video, no texto de transcripciones.</li><li><b>KMS</b>: cifra los datos, pero no oculta la PII a quien lee el resumen.</li></ul>",
   tags:["guardrails","pii"], ref:"d4-tools", mock:3, src:"new" },
 
 { id:"d4-003", d:4, task:"4.1", type:"single",
@@ -73,7 +73,7 @@ AIF.addQuestions([
 
 { id:"d4-011", d:4, task:"4.1", type:"single",
   q:"A lender deployed a credit-risk model on an Amazon SageMaker AI endpoint. The risk team must be alerted automatically if, over time, the model's predictions start to become biased against a protected group or if feature importance shifts. Which solution meets this requirement?",
-  o:["Amazon SageMaker Model Monitor with bias drift and feature attribution drift monitoring (integrated with SageMaker Clarify)","Amazon SageMaker Model Cards","AWS Config managed rules","Amazon SageMaker Ground Truth labeling jobs"],
+  o:["Amazon SageMaker Model Monitor with bias drift and feature attribution drift monitoring","Amazon SageMaker Model Cards updated with the latest evaluation results after each release","AWS Config managed rules that evaluate the configuration of the SageMaker AI endpoint","Amazon SageMaker Ground Truth labeling jobs that relabel a sample of production data"],
   a:0,
   e:"<b>SageMaker Model Monitor</b> vigila modelos en producción de forma continua o programada y soporta cuatro tipos de monitoreo: <b>data quality</b>, <b>model quality</b>, <b>bias drift</b> y <b>feature attribution drift</b> (estos dos últimos usan Clarify). Emite alertas (CloudWatch) cuando hay desviaciones.<ul><li><b>Model Cards</b>: documentación estática del modelo.</li><li><b>AWS Config</b>: cumplimiento de configuración de recursos AWS, no comportamiento del modelo.</li><li><b>Ground Truth</b>: etiquetado de datos.</li></ul>",
   tags:["model-monitor","bias"], ref:"d4-tools", mock:2, src:"new" },
@@ -108,9 +108,9 @@ AIF.addQuestions([
 
 { id:"d4-016", d:4, task:"4.1", type:"multi",
   q:"A company wants to detect and monitor bias and trustworthiness issues in a hiring-recommendation model. Which practices should it use? (Select THREE.)",
-  o:["Increasing the maximum number of output tokens","Subgroup analysis that compares model performance across demographic groups","Periodic human audits of a sample of model decisions","Switching the model to Provisioned Throughput","Analyzing the quality and consistency of the training labels"],
+  o:["Increasing the maximum number of output tokens","Subgroup analysis that compares model performance across demographic groups","Periodic human audits of a sample of model decisions","Relying only on the overall accuracy measured on the full test set","Analyzing the quality and consistency of the training labels"],
   a:[1,2,4],
-  e:"Para detectar y monitorear sesgo, confiabilidad y veracidad: <b>análisis por subgrupos</b> (¿el error es mayor para algún grupo?), <b>auditorías humanas</b> de decisiones y <b>análisis de calidad de etiquetas</b> (etiquetas inconsistentes o sesgadas contaminan el modelo). Herramientas AWS de apoyo: Clarify, Model Monitor, A2I.<ul><li>Más tokens de salida y Provisioned Throughput afectan longitud/capacidad, no sesgo.</li></ul>",
+  e:"Para detectar y monitorear sesgo, confiabilidad y veracidad: <b>análisis por subgrupos</b> (¿el error es mayor para algún grupo?), <b>auditorías humanas</b> de decisiones y <b>análisis de calidad de etiquetas</b> (etiquetas inconsistentes o sesgadas contaminan el modelo). Herramientas AWS de apoyo: Clarify, Model Monitor, A2I.<ul><li>Más tokens de salida afecta la longitud de la respuesta, no el sesgo.</li><li>La exactitud global puede ser alta y aun así ocultar un rendimiento pobre en un grupo minoritario: justo lo que revela el análisis por subgrupos.</li></ul>",
   tags:["bias","human-review"], ref:"d4-responsible-ai", mock:3, src:"new" },
 
 { id:"d4-017", d:4, task:"4.1", type:"single",
@@ -171,16 +171,16 @@ AIF.addQuestions([
 
 { id:"d4-025", d:4, task:"4.2", type:"single",
   q:"A research institute must be able to inspect a model's weights, review documentation about its training data, and confirm that its license allows commercial modification. Which option BEST meets these transparency requirements?",
-  o:["A proprietary model available only through an API, with no published details about its training data","An open-source model with published weights, training-data documentation, and a clear license, deployed from Amazon SageMaker JumpStart","Whichever model has the highest score on a public leaderboard","The model with the largest context window in Amazon Bedrock"],
+  o:["A proprietary model available only through an API, with no published details about its training data","An open-source model with published weights, training-data documentation, and a clear license","Whichever model has the highest score on a public leaderboard, regardless of its license terms","The Amazon Bedrock model with the largest context window and the lowest price per token"],
   a:1,
   e:"La transparencia también depende de <b>modelos open source, datos y licencias</b>: un modelo abierto con pesos publicados, documentación de datos y licencia clara puede inspeccionarse y auditarse. SageMaker JumpStart permite desplegar estos modelos con control total.<ul><li>Un modelo propietario solo por API no permite inspeccionar pesos ni datos.</li><li>El puntaje en un ranking o el tamaño de la ventana de contexto no dicen nada sobre transparencia ni licencias.</li></ul>",
   tags:["transparency","open-source"], ref:"d4-transparency", mock:null, src:"new" },
 
 { id:"d4-026", d:4, task:"4.2", type:"single",
   q:"A company is choosing between two foundation models for a customer-facing chatbot. It wants to compare them on accuracy, robustness, and toxicity using built-in datasets, and also have its own employees rate responses for brand tone. Which solution requires the LEAST effort?",
-  o:["Amazon CloudWatch dashboards with custom metrics","AWS Config conformance packs","Amazon SageMaker Model Monitor data quality jobs","Amazon Bedrock Model Evaluation with automatic evaluation jobs and human-based evaluation jobs"],
+  o:["Amazon CloudWatch dashboards with custom metrics published by the chatbot","AWS Config conformance packs applied to the Amazon Bedrock resources","Amazon SageMaker Model Monitor data quality jobs on both models","Amazon Bedrock Model Evaluation with automatic and human-based evaluation jobs"],
   a:3,
-  e:"<b>Amazon Bedrock Model Evaluation</b> permite <b>evaluaciones automáticas</b> (métricas como accuracy, robustness, toxicity con datasets integrados o propios), <b>evaluación humana</b> (tu equipo califica criterios subjetivos como tono de marca) y LLM-as-a-judge. Es una herramienta clave para elegir modelos de forma transparente.<ul><li>CloudWatch: métricas operativas.</li><li>AWS Config: configuración de recursos.</li><li>Model Monitor: drift en producción de modelos SageMaker, no comparación de FMs.</li></ul>",
+  e:"<b>Amazon Bedrock Model Evaluation</b> permite <b>evaluaciones automáticas</b> (métricas como accuracy, robustness, toxicity con datasets integrados o propios), <b>evaluación humana</b> (con un work team propio: tus empleados o expertos que tú eliges califican criterios subjetivos como el tono de marca) y LLM-as-a-judge. Es una herramienta clave para elegir modelos de forma transparente.<ul><li>CloudWatch: métricas operativas.</li><li>AWS Config: configuración de recursos.</li><li>Model Monitor: drift en producción de modelos SageMaker, no comparación de FMs.</li></ul>",
   tags:["model-evaluation","toxicity"], ref:"d4-transparency", mock:2, src:"new" },
 
 { id:"d4-027", d:4, task:"4.2", type:"multi",
@@ -210,5 +210,47 @@ AIF.addQuestions([
   o:["Deep neural network with many layers","Linear regression","Random forest (ensemble of decision trees)"],
   a:[1,2,0],
   e:"De más a menos interpretable: <b>regresión lineal</b> (coeficientes directos) → <b>random forest/ensambles</b> (muchos árboles combinados, ya difíciles de seguir) → <b>redes neuronales profundas</b> (caja negra). El rendimiento suele crecer en sentido inverso: este es el tradeoff interpretabilidad vs. rendimiento.",
-  tags:["explainability","transparency"], ref:"d4-transparency", mock:null, src:"new" }
+  tags:["explainability","transparency"], ref:"d4-transparency", mock:null, src:"new" },
+
+{ id:"d4-031", d:4, task:"4.1", type:"multi",
+  q:"A company is adding a document-summarization feature that uses a foundation model. Its sustainability policy requires the team to minimize the environmental impact of the solution while still meeting the quality requirements. Which actions support responsible model selection? (Select TWO.)",
+  o:["Pre-train a new foundation model from scratch so that it is tailored exactly to the summarization task","Evaluate smaller or distilled models and choose the smallest model that meets the quality requirements","Select the largest model available in Amazon Bedrock to avoid having to change models later","Re-run full fine-tuning every night, even when the training data has not changed","Run inference on purpose-built, energy-efficient accelerators such as AWS Inferentia"],
+  a:[1,4],
+  e:"La <b>selección responsable de modelos</b> en la guía v1.2 incluye <b>consideraciones ambientales y de sostenibilidad</b>: elegir el <b>modelo más pequeño</b> (o destilado) que cumpla el requisito y usar <b>hardware eficiente</b> (AWS Inferentia para inferencia, Trainium para entrenamiento) reduce energía y costo.<ul><li>Pre-entrenar desde cero consume enormes recursos de cómputo cuando ya existen FMs reutilizables.</li><li>El modelo más grande consume más energía por solicitud sin necesidad para la tarea.</li><li>Reentrenar a diario sin datos nuevos desperdicia cómputo y no mejora el modelo.</li></ul>",
+  tags:["sustainability","model-selection"], ref:"d4-responsible-ai", mock:null, src:"new" },
+
+{ id:"d4-032", d:4, task:"4.1", type:"single",
+  q:"An airline's customer-service chatbot told a passenger about a refund policy that the airline does not offer. The passenger relied on the answer and is now taking legal action to have the refund honored. Which risk of generative AI does this situation MOST directly illustrate?",
+  o:["Intellectual property infringement, because the chatbot reproduced copyrighted text","Biased output that discriminates against a demographic group","A hallucination that created end-user risk and legal liability for the company","Prompt leaking that exposed the chatbot's system prompt"],
+  a:2,
+  e:"Una <b>alucinación</b> (respuesta plausible pero falsa) que el cliente usa para tomar decisiones genera <b>riesgo para el usuario final</b>, posible <b>responsabilidad legal</b> y <b>pérdida de confianza</b>. Mitigación: RAG sobre las políticas oficiales, contextual grounding check y avisos de que la respuesta debe verificarse.<ul><li><b>Infracción de PI</b>: salidas que copian obras protegidas; aquí no hay contenido de terceros.</li><li><b>Salida sesgada</b>: trato desigual a un grupo; aquí el problema es la falsedad, no la discriminación.</li><li><b>Prompt leaking</b>: revelar el prompt de sistema; no se menciona.</li></ul>",
+  tags:["legal-risks","hallucinations"], ref:"d4-responsible-ai", mock:null, src:"new" },
+
+{ id:"d4-033", d:4, task:"4.1", type:"single",
+  q:"A medical-imaging classifier reports 94% accuracy on its test set. A clinical reviewer suspects that the model performs much worse for patients older than 75, who are a small share of the data. Which technique will MOST directly confirm or rule out this concern?",
+  o:["Recalculate the overall accuracy on a larger, randomly sampled test set","Perform a subgroup analysis that compares performance metrics across age groups","Replace accuracy with the overall F1 score calculated on the whole test set","Lower the temperature parameter of the model during inference"],
+  a:1,
+  e:"El <b>análisis por subgrupos (subgroup analysis)</b> calcula métricas (exactitud, recall, tasa de falsos negativos...) por cada grupo demográfico y las compara: revela si un grupo minoritario queda oculto detrás de una buena métrica global. Clarify ofrece métricas post-entrenamiento por faceta que apoyan este análisis.<ul><li>Una métrica <b>global</b>, aunque sea sobre más datos o sea F1, sigue promediando a todos los pacientes y puede ocultar el problema.</li><li>La <b>temperatura</b> es un parámetro de inferencia de modelos generativos; no aplica a medir sesgo de un clasificador.</li></ul>",
+  tags:["bias","subgroup-analysis"], ref:"d4-responsible-ai", mock:null, src:"new" },
+
+{ id:"d4-034", d:4, task:"4.2", type:"single",
+  q:"Before choosing a foundation model for a public-facing assistant, a company must produce comparable, documented evidence of how two candidate models score on harmfulness and stereotyping when they answer the company's own prompts. The evaluation must run at scale without recruiting human reviewers. Which solution meets these requirements?",
+  o:["Configure Amazon Bedrock Guardrails content filters at HIGH strength for both models","Create Amazon SageMaker Model Cards that describe the intended use of both models","Run an Amazon Bedrock human-based evaluation job with a private work team","Run an Amazon Bedrock Model Evaluation job that uses an LLM as a judge with built-in responsible AI metrics"],
+  a:3,
+  e:"<b>Amazon Bedrock Model Evaluation</b> con <b>LLM-as-a-judge</b> puntúa las respuestas de los modelos candidatos con tu dataset de prompts y ofrece métricas integradas de calidad (correctness, completeness, faithfulness...) y de <b>IA responsable</b> (<b>harmfulness, stereotyping, refusal</b>), con un reporte comparable que aporta transparencia a la decisión.<ul><li><b>Guardrails</b> bloquea contenido en tiempo de ejecución; no genera una comparación documentada entre modelos.</li><li><b>Model Cards</b> documentan resultados, pero no los calculan.</li><li>Un trabajo de evaluación <b>humana</b> requiere revisores, lo que el enunciado excluye.</li></ul>",
+  tags:["model-evaluation","llm-as-a-judge"], ref:"d4-transparency", mock:null, src:"new" },
+
+{ id:"d4-035", d:4, task:"4.2", type:"single",
+  q:"A startup plans to fine-tune an open-weight model downloaded from a public model hub and sell the resulting product to customers. From a responsible AI and legal standpoint, what should the team verify FIRST?",
+  o:["The model's license terms (commercial use, derivative works) and the documented provenance of its training data","The number of parameters, so that the team uses the largest model that its budget allows","The model's rank on public benchmark leaderboards for reasoning and summarization tasks","Whether the model supports streaming responses and a long context window"],
+  a:0,
+  e:"En la guía v1.2, los <b>modelos open source, los datos y las licencias</b> son herramientas de transparencia: antes de construir un producto comercial hay que revisar la <b>licencia</b> (uso comercial, modificación, redistribución, restricciones de uso) y el <b>origen documentado de los datos</b> de entrenamiento para evitar riesgos de propiedad intelectual. La ventaja del modelo abierto es justamente que estos detalles pueden auditarse.<ul><li>El tamaño, el ranking en benchmarks y el streaming son criterios técnicos; ninguno resuelve si es legal comercializar el modelo.</li></ul>",
+  tags:["open-source","licensing","transparency"], ref:"d4-transparency", mock:null, src:"new" },
+
+{ id:"d4-036", d:4, task:"4.2", type:"multi",
+  q:"A hospital deploys an AI tool that flags X-rays with possible fractures for radiologists. Which design choices follow human-centered design principles for explainable AI? (Select TWO.)",
+  o:["Highlight the image regions and show the confidence level behind each flag so radiologists understand the recommendation","Finalize diagnoses automatically, without radiologist review, to reduce workload","Show only a binary 'fracture / no fracture' label to keep the interface as simple as possible","Let radiologists accept, reject, or comment on each flag and use that feedback to improve the model","Hide the fact that the flags are generated by AI so that radiologists are not influenced"],
+  a:[0,3],
+  e:"El <b>diseño centrado en el humano</b> para IA explicable busca <b>decisiones amplificadas</b> (la IA apoya, el humano decide), <b>transparencia de la decisión</b> (qué llevó a la recomendación y con qué confianza) y <b>mecanismos de retroalimentación</b> del usuario.<ul><li>Finalizar diagnósticos sin revisión elimina la supervisión humana en una decisión de alto riesgo.</li><li>Una etiqueta binaria sin contexto no explica nada.</li><li>Ocultar que es IA viola la transparencia.</li></ul>",
+  tags:["hcd","explainability"], ref:"d4-transparency", mock:null, src:"new" }
 ]);

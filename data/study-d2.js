@@ -44,10 +44,10 @@ AIF.addSections([
 "<tr><td><b>Agent</b></td><td>LLM que razona, planifica y ejecuta pasos usando herramientas hasta cumplir un objetivo.</td></tr>" +
 "<tr><td><b>Tool usage</b></td><td>Llamar APIs, funciones Lambda, bases de datos o un code interpreter para obtener datos actuales o realizar acciones.</td></tr>" +
 "<tr><td><b>MCP</b> (Model Context Protocol)</td><td>Estándar abierto cliente-servidor para conectar agentes con herramientas y datos externos. AgentCore Gateway expone APIs/Lambda como herramientas MCP.</td></tr>" +
-"<tr><td><b>A2A</b> (Agent-to-Agent)</td><td>Protocolo de comunicación entre agentes.</td></tr>" +
+"<tr><td><b>A2A</b> (Agent-to-Agent)</td><td>Protocolo abierto de comunicación <b>entre agentes</b> (incluso de frameworks distintos): publican capacidades (agent card) e intercambian tareas. Regla: agente ↔ herramienta = MCP; agente ↔ agente = A2A.</td></tr>" +
 "<tr><td><b>Memory</b></td><td>Corto plazo = sesión actual; largo plazo = preferencias y hechos entre sesiones (AgentCore Memory).</td></tr>" +
-"<tr><td><b>Multi-agent patterns</b></td><td>Supervisor/orchestrator-worker (coordinador central), swarm (pares), graph/workflow (flujo definido), agents-as-tools.</td></tr>" +
-"<tr><td><b>Workflow orchestration</b></td><td>Coordinar pasos y agentes en el orden correcto, pasando información entre tareas (Bedrock Agents, Strands, Step Functions).</td></tr></table>"
+"<tr><td><b>Multi-agent patterns</b></td><td>Supervisor/orchestrator-worker o agents-as-tools (coordinador central), swarm (pares que se pasan el trabajo), graph (aristas definidas, condicionales/paralelas), workflow (secuencia fija).</td></tr>" +
+"<tr><td><b>Workflow orchestration</b></td><td>Coordinar pasos y agentes en el orden correcto, pasando información entre tareas (Bedrock Agents, Strands, Step Functions). Pasos fijos y auditables → <b>workflow determinista</b>; tareas abiertas → <b>agente</b> que decide los pasos (model-driven).</td></tr></table>"
   },
 
   { id:"d2-fm-lifecycle", d:2, title:"Ciclo de vida de un foundation model (Task 2.1)",
@@ -114,8 +114,8 @@ AIF.addSections([
 "<table><tr><th>Servicio</th><th>Para qué</th><th>Señal en el enunciado</th></tr>" +
 "<tr><td><b>Amazon Bedrock</b></td><td>Acceso serverless a muchos FMs (Nova, Titan, Anthropic, Meta, Mistral...) con API unificada; Knowledge Bases (RAG), Guardrails, Agents, fine-tuning, evaluación.</td><td>«Menor overhead operativo», «sin gestionar infraestructura», «varios modelos».</td></tr>" +
 "<tr><td><b>SageMaker AI / JumpStart</b></td><td>Hub de modelos preentrenados y soluciones; despliegue en endpoints de SageMaker con control de instancias.</td><td>«Control total», «elegir instancia», «modelo open source en mi cuenta».</td></tr>" +
-"<tr><td><b>PartyRock</b></td><td>Playground sin código impulsado por Bedrock; sin cuenta de AWS.</td><td>«Experimentar», «sin código», «sin cuenta de AWS».</td></tr>" +
-"<tr><td><b>Amazon Quick</b></td><td>Asistente agéntico para empleados (sucesor de Q Business): Quick Index (RAG gestionado), Quick Sight (BI, ex-QuickSight), Research, Flows, Automate, Spaces.</td><td>«Empleados», «documentos internos», «dashboards», «solo lo que el usuario puede ver».</td></tr>" +
+"<tr><td><b>PartyRock</b></td><td>Playground sin código impulsado por Bedrock; sin cuenta de AWS. <i>No figura en la lista in-scope v1.2 (solo distractor).</i></td><td>«Experimentar», «sin código», «sin cuenta de AWS».</td></tr>" +
+"<tr><td><b>Amazon Quick</b></td><td>Asistente agéntico para empleados (evolucionó de QuickSight y retoma el rol de Q Business): Quick Index (RAG gestionado), Quick Sight (BI, ex-QuickSight), Research, Flows, Automate, Spaces.</td><td>«Empleados», «documentos internos», «dashboards», «solo lo que el usuario puede ver».</td></tr>" +
 "<tr><td><b>Amazon Q Developer</b></td><td>Asistente de código y de AWS (sugerencias, chat, escaneo de seguridad, preguntas sobre la cuenta).</td><td>«Desarrolladores», «IDE», «recursos de mi cuenta AWS».</td></tr>" +
 "<tr><td><b>Kiro</b></td><td>Entorno de desarrollo agéntico (IDE/CLI) con <b>spec-driven development</b>: requirements → design → tasks; steering, hooks, MCP.</td><td>«Specs», «requisitos y diseño antes del código».</td></tr>" +
 "<tr><td><b>Strands Agents</b></td><td>SDK <b>open source</b> para construir agentes (model-driven): modelo + prompt + herramientas; MCP, multiagente.</td><td>«SDK», «pocas líneas de código», «cualquier proveedor de modelos».</td></tr>" +

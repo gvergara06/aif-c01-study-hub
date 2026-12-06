@@ -40,7 +40,7 @@ AIF.addSections([
 "<h3>Servicios de gobernanza y cumplimiento</h3>"+
 "<table><tr><th>Servicio</th><th>Pregunta que responde</th></tr>"+
 "<tr><td><b>AWS Config</b></td><td>¿Cómo está y cómo cambió la configuración de mis recursos? ¿Cumplen las reglas? (bucket público, notebook con internet). Por Región, agregable entre cuentas.</td></tr>"+
-"<tr><td><b>AWS CloudTrail</b></td><td>¿Quién llamó a qué API y cuándo? (auditoría; habilitado por defecto; logs a S3/CloudWatch).</td></tr>"+
+"<tr><td><b>AWS CloudTrail</b></td><td>¿Quién llamó a qué API y cuándo? (auditoría; Event history de 90 días habilitado por defecto; trails a S3/CloudWatch Logs).</td></tr>"+
 "<tr><td><b>Amazon Inspector</b></td><td>¿Tienen vulnerabilidades (CVE) mis EC2, imágenes ECR y Lambda?</td></tr>"+
 "<tr><td><b>AWS Artifact</b></td><td>¿Dónde descargo los reportes de cumplimiento de AWS (SOC, ISO, PCI) y acepto acuerdos (BAA)?</td></tr>"+
 "<tr><td><b>AWS Trusted Advisor</b></td><td>¿Qué buenas prácticas incumplo? (costo, rendimiento, seguridad, tolerancia a fallos, límites, excelencia operacional).</td></tr>"+
@@ -93,8 +93,8 @@ AIF.addSections([
 "<li><b>Vulnerability management</b>: evaluaciones, pentesting, revisión de código, parches → <b>Amazon Inspector</b>.</li>"+
 "<li><b>Infrastructure protection</b>: acceso, segmentación de red (VPC, PrivateLink), cifrado, resiliencia.</li>"+
 "<li><b>Cifrado en reposo y en tránsito</b> (KMS, TLS), claves protegidas.</li>"+
-"<li><b>Prevención de fuga de datos</b> y <b>filtrado/validación de salidas</b> (Guardrails, validar formato antes de ejecutar acciones).</li>"+
-"<li><b>Audit trail y logging de interacciones</b>: <b>model invocation logging</b> de Bedrock (prompts/respuestas a CloudWatch Logs/S3, desactivado por defecto) + <b>CloudTrail</b> (llamadas a API). Ojo: el contenido bloqueado por Guardrails aparece en texto plano en esos logs si están activos.</li></ul>"+
+"<li><b>Prevención de fuga de datos</b>: control de acceso a las fuentes de RAG (filtros de metadatos por usuario en Knowledge Bases), sensitive information filters (Block/Mask), no poner secretos en prompts, mínimo privilegio en herramientas.</li><li><b>Filtrado y validación de salidas</b>: Guardrails sobre la respuesta; tratar la salida del modelo como entrada no confiable y validarla en código (esquema, allowlist, rol de solo lectura) antes de ejecutar acciones.</li>"+
+"<li><b>Audit trail y logging de interacciones</b>: <b>model invocation logging</b> de Bedrock (prompts/respuestas a CloudWatch Logs/S3, desactivado por defecto) + <b>CloudTrail</b> (llamadas a API). Ojo: esos logs contienen el texto completo de prompts y respuestas (pueden incluir PII), así que protégelos con cifrado KMS y acceso de mínimo privilegio.</li></ul>"+
 "<h3>Agentes seguros: Amazon Bedrock AgentCore</h3><ul>"+
 "<li><b>AgentCore Identity</b>: identidad, acceso y autenticación de agentes; compatible con IdPs existentes (Cognito, Okta, Entra ID, Auth0); guarda credenciales (OAuth, API keys) para actuar en nombre del usuario.</li>"+
 "<li><b>Policy in AgentCore</b>: control <b>determinista</b> con reglas en lenguaje natural o en un lenguaje compatible con Cedar; se aplica en <b>AgentCore Gateway</b> interceptando cada llamada a herramienta (qué herramienta, qué acción, bajo qué condiciones).</li>"+
@@ -103,7 +103,7 @@ AIF.addSections([
 "<h3>Detección de alucinaciones y grounding</h3><ul>"+
 "<li><b>RAG grounding</b>: responder con base en fuentes curadas (Bedrock Knowledge Bases, con citas).</li>"+
 "<li><b>Validación de salidas</b>: contextual grounding check (grounding + relevance), Automated Reasoning checks, revisión humana (A2I).</li>"+
-"<li><b>Confidence scoring</b>: umbrales para bloquear, marcar o escalar respuestas de baja confianza.</li>"+
+"<li><b>Confidence scoring</b>: usar puntajes (p. ej., grounding/relevance del contextual grounding check) con umbrales para bloquear, marcar o escalar a un humano las respuestas de baja confianza.</li>"+
 "<li>Bajar la temperatura reduce la aleatoriedad; instruir al modelo a decir 'no lo sé' cuando no hay contexto.</li></ul>"+
 "<div class=\"tip\">'Ignore previous instructions...' → prompt attack filter. 'Inventa citas/datos' → RAG + contextual grounding. 'Quién invocó el modelo' → CloudTrail. 'Qué prompt envió el usuario' → model invocation logging.</div>" }
 ]);

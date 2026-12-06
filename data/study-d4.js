@@ -64,7 +64,7 @@ AIF.addSections([
 "<tr><td><b>SageMaker Model Monitor</b></td><td>Producción: data quality, model quality, <b>bias drift</b>, <b>feature attribution drift</b>; alertas.</td></tr>"+
 "<tr><td><b>Amazon A2I (Augmented AI)</b></td><td>Revisión <b>humana</b> de predicciones de baja confianza (Textract, Rekognition o modelo propio). Revisores: tus empleados, proveedores o Mechanical Turk.</td></tr>"+
 "<tr><td><b>SageMaker Ground Truth</b> / Ground Truth Plus</td><td>Etiquetado de datos y feedback humano, incluido <b>RLHF</b>.</td></tr>"+
-"<tr><td><b>Amazon Bedrock Model Evaluation</b></td><td>Comparar FMs: automática (accuracy, robustness, toxicity), humana y LLM-as-a-judge; también evaluación de RAG.</td></tr>"+
+"<tr><td><b>Amazon Bedrock Model Evaluation</b></td><td>Comparar FMs: automática (accuracy, robustness, toxicity), humana (con tu propio work team) y LLM-as-a-judge (calidad + métricas de IA responsable: harmfulness, stereotyping, refusal); también evaluación de RAG.</td></tr>"+
 "<tr><td><b>Gobernanza SageMaker</b></td><td>Model Cards, Model Dashboard, Role Manager, Model Registry.</td></tr></table>"+
 "<div class=\"trap\">Clarify = ANTES/DURANTE el desarrollo (y alimenta a Model Monitor); Model Monitor = EN PRODUCCIÓN. A2I = revisión humana de inferencias; Ground Truth = etiquetado para entrenar. Guardrails no detecta sesgo en datasets tabulares; Clarify no filtra contenido en tiempo real.</div>" },
 
@@ -80,9 +80,9 @@ AIF.addSections([
 "<h3>Herramientas para identificar modelos transparentes</h3><ul>"+
 "<li><b>SageMaker Model Cards</b>: documentan tus modelos (uso previsto, riesgo, entrenamiento, métricas; en GenAI también fuentes de datos, licencias y sesgos conocidos). Apoyan auditorías.</li>"+
 "<li><b>AWS AI Service Cards</b>: AWS documenta sus servicios (usos previstos, limitaciones, diseño responsable).</li>"+
-"<li><b>Amazon Bedrock Model Evaluations</b>: métricas comparables entre modelos.</li>"+
+"<li><b>Amazon Bedrock Model Evaluations</b>: métricas comparables y documentables entre modelos (automáticas, humanas con tu work team, LLM-as-a-judge con harmfulness/stereotyping/refusal).</li>"+
 "<li><b>Modelos open source, datos y licencias</b>: pesos y documentación abiertos permiten auditar; revisar la licencia (uso comercial, modificación).</li>"+
-"<li>Señal de transparencia en GenAI: Amazon Titan Image Generator y Amazon Nova Canvas añaden una <b>marca de agua invisible</b> a las imágenes generadas.</li></ul>"+
+"<li>Señal de transparencia en GenAI: Amazon Titan Image Generator y Amazon Nova Canvas añaden una <b>marca de agua invisible</b> a las imágenes generadas (con detección de marca de agua); Nova Canvas además incluye <b>credenciales de contenido C2PA</b> (procedencia).</li></ul>"+
 "<h3>Tradeoffs</h3><ul>"+
 "<li><b>Interpretabilidad vs. rendimiento</b>: más simple = más explicable pero menos preciso; mídelos y decide según el riesgo (crédito/salud regulado → priorizar interpretabilidad).</li>"+
 "<li><b>Seguridad vs. transparencia</b>: publicar todos los detalles (prompts de sistema, umbrales, datos) puede ayudar a atacantes o exponer datos sensibles.</li></ul>"+
